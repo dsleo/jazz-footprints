@@ -126,13 +126,17 @@ test('mobile landing, archive, pair details, deep links, and method assets', asy
   expect(pageErrors).toEqual([]);
 });
 
-test('the no-Worker fallback still browses the default archive', async ({ browser }) => {
+test('the no-Worker fallback defaults to melodies and can browse the full archive', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await context.addInitScript(() => Object.defineProperty(window, 'Worker', { configurable: true, value: undefined }));
   const page = await context.newPage();
   await page.goto('/#explore');
-  await expect(page.locator('#result-count')).toHaveText('322,040', { timeout: 60_000 });
+  await expect(page.locator('#result-count')).toHaveText('8,920', { timeout: 60_000 });
   await expect(page.locator('.crate-card').first()).toBeVisible();
+  await page.locator('#open-shelf').click();
+  await page.locator('[data-facet-kind="collection"]').click();
+  await expect(page.locator('#result-context')).toHaveText('Full archive');
+  await expect(page.locator('#result-count')).toHaveText('346,362', { timeout: 60_000 });
   await context.close();
 });
 

@@ -214,7 +214,7 @@ async function loadEchoes(){
   const serial=state.echoSerial=(state.echoSerial||0)+1;
   try{
     if(!state.catalog)return;
-    const d=await state.catalog.influence(params());if(serial!==state.echoSerial)return;
+    const d=await state.catalog.influence({...params(),collection:''});if(serial!==state.echoSerial)return;
     const oldName=state.echoes?.musicians[state.echoSel]?.name;
     state.echoes=d;
     state.echoOrder=d.musicians.map((_,i)=>i).sort((a,b)=>(d.musicians[a].year??9999)-(d.musicians[b].year??9999)||d.musicians[a].name.localeCompare(d.musicians[b].name));
