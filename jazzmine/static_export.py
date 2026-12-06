@@ -97,6 +97,9 @@ def jtd_unplayable(solo, link: dict | None, unavailable: set[str], durations: di
 
 def recording(solo, track_time: float, manual: dict, aligned: dict, automatic: dict) -> dict | None:
     """Link to the passage onset, using the same source priority as App._recording."""
+    if solo.source == "Wikifonia":
+        return ({"video_id": solo.video_id, "second": None, "kind": "candidate"}
+                if solo.video_id else None)
     if solo.source == "JTD":
         # JTD publishes the solo's start inside its linked video; onsets are solo-local.
         vid = youtube_id(solo.source_url)
@@ -128,7 +131,7 @@ def solo_metadata(solo) -> dict:
     return {k: getattr(solo, k) for k in (
         "melid", "trackid", "performer", "title", "album", "album_artist", "instrument",
         "recording_date", "year", "composition_id", "solo_start", "musicbrainz_id",
-        "source", "source_id", "source_url")}
+        "source", "source_id", "source_url", "composer")}
 
 
 def export(store: Path = DEFAULT_STORE, output: Path = OUTPUT,
@@ -176,6 +179,10 @@ def export(store: Path = DEFAULT_STORE, output: Path = OUTPUT,
             ta, tb = round(ta_raw, 3), round(tb_raw, 3)
             ra = recording(a, ta_raw, manual, aligned, automatic)
             rb = recording(b, tb_raw, manual, aligned, automatic)
+            if ra and ra["video_id"] in unavailable:
+                ra = None
+            if rb and rb["video_id"] in unavailable:
+                rb = None
             if jtd_unplayable(a, ra, unavailable, durations) or jtd_unplayable(b, rb, unavailable, durations):
                 dropped["jtd_video_unplayable"] += 1
                 continue
@@ -206,6 +213,9 @@ def export(store: Path = DEFAULT_STORE, output: Path = OUTPUT,
             if link:
                 item["video_id"] = link["video_id"]
                 item["video_kind"] = link["kind"]
+                if solo.source == "Wikifonia":
+                    item["video_title"] = solo.video_title
+                    item["video_channel"] = solo.video_channel
                 if link["kind"] == "aligned":
                     item["video_source_url"] = f"http://mir.audiolabs.uni-erlangen.de/jazztube/solos/solo/{mid}"
                 if link["kind"] == "estimated":

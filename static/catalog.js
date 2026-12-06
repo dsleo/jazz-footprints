@@ -91,7 +91,8 @@
     flags(row,p){
       const a=this.solo(row,'a'),b=this.solo(row,'b');
       return [!p.decade||Math.floor(a.year/10)*10===Number(p.decade)||Math.floor(b.year/10)*10===Number(p.decade),
-        !p.instrument||a.instrument.toLowerCase()===p.instrument.toLowerCase()||b.instrument.toLowerCase()===p.instrument.toLowerCase()];
+        !p.instrument||a.instrument.toLowerCase()===p.instrument.toLowerCase()||b.instrument.toLowerCase()===p.instrument.toLowerCase(),
+        !p.collection||p.collection!=='standards'||a.source==='Wikifonia'||b.source==='Wikifonia'];
     }
     filtered(p,offset=0,limit=50){
       if(this.searchWorker)return this.query('filtered',{...p,offset,limit});
@@ -110,7 +111,7 @@
     }
     facets(p){return this.query('facets',p)}
     facetsOnMainThread(p){
-      const counts={decade:new Map(),instrument:new Map(),performer:new Map()};
+      const counts={decade:new Map(),instrument:new Map(),performer:new Map(),collection:new Map()};
       const add=(map,values)=>{for(const v of values)if(v!==null&&v!==undefined&&v!=='')map.set(v,(map.get(v)||0)+1)};
       for(const row of this.rows){
         if(!this.base(row,p))continue;
@@ -118,10 +119,12 @@
         if(fi)add(counts.decade,new Set([a.year&&Math.floor(a.year/10)*10,b.year&&Math.floor(b.year/10)*10].filter(Boolean)));
         if(fd)add(counts.instrument,new Set([a.instrument,b.instrument].filter(Boolean)));
         if(fd&&fi)add(counts.performer,new Set([a.performer,b.performer]));
+        if(fd&&fi&&(a.source==='Wikifonia'||b.source==='Wikifonia'))add(counts.collection,new Set(['standards']));
       }
       return {decade:[...counts.decade].sort((a,b)=>a[0]-b[0]),
         instrument:[...counts.instrument].sort((a,b)=>b[1]-a[1]),
-        performer:[...counts.performer].sort((a,b)=>b[1]-a[1])};
+        performer:[...counts.performer].sort((a,b)=>b[1]-a[1]),
+        collection:[...counts.collection].sort((a,b)=>b[1]-a[1])};
     }
     influence(p){return this.query('influence',p)}
     influenceOnMainThread(p){
@@ -166,9 +169,10 @@
     if('Worker' in window){
       let worker;
       try{
-        worker=new Worker('search-worker.js?v=worker-2');
+        worker=new Worker('search-worker.js?v=worker-4');
         const catalog=new Catalog(null,worker);
         const startup=await catalog.query('ready');
+        catalog.visibleTotal=startup.total;
         if(perfEnabled()&&startup?.marks){
           const at=stamp=>Math.max(0,stamp-performance.timeOrigin);
           for(const [name,stamp] of Object.entries({

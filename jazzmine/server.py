@@ -52,7 +52,8 @@ class App:
                 "title": solo.title, "album": solo.album, "album_artist": solo.album_artist,
                 "instrument": solo.instrument, "recording_date": solo.recording_date,
                 "year": solo.year, "musicbrainz_id": solo.musicbrainz_id,
-                "source": solo.source, "source_id": solo.source_id, "source_url": solo.source_url}
+                "source": solo.source, "source_id": solo.source_id, "source_url": solo.source_url,
+                "composer": solo.composer}
 
     def parameters(self, query: dict[str, list[str]]) -> dict:
         def num(name, default, low, high, integral=False):
@@ -88,6 +89,10 @@ class App:
         if p["collection"] == "dtl" and (source_a != "DTL1000" or source_b != "DTL1000"):
             return False
         if p["collection"] == "jtd" and (source_a != "JTD" or source_b != "JTD"):
+            return False
+        if p["collection"] in {"wikifonia", "standards"} and (
+            source_a != "Wikifonia" and source_b != "Wikifonia"
+        ):
             return False
         if p["collection"] == "cross" and source_a == source_b:
             return False

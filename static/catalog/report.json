@@ -1,19 +1,19 @@
 {
-  "passages": 323411,
-  "solos": 1558,
+  "passages": 347752,
+  "solos": 1895,
   "floor": 0.8,
   "recording_sides": {
-    "verified": 187325,
-    "aligned": 284898,
-    "none": 124563,
-    "estimated": 50036
+    "verified": 216921,
+    "aligned": 291334,
+    "none": 127541,
+    "estimated": 50751,
+    "candidate": 8957
   },
   "dropped_passages": {
-    "jtd_video_unplayable": 21174,
     "excluded": 2
   },
   "cached_covers": 131,
-  "resolved_covers": 1129,
-  "index_bytes": 9397735,
-  "total_bytes": 85262242
+  "resolved_covers": 1171,
+  "index_bytes": 10244837,
+  "total_bytes": 90478368
 }

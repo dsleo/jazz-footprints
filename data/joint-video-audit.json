@@ -81,16 +81,19 @@
       "availability": "public"
     },
     {
-      "id": "-QdJVQfQZoM",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] -QdJVQfQZoM: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "-Sd1-NdwDdc",
       "status": "available",
       "title": "Oscar Peterson Trio- The Smudge ( Live, blues) 1965",
       "duration": 307,
       "channel": "r disalvo",
+      "availability": "public"
+    },
+    {
+      "id": "-THrCLg0uQU",
+      "status": "available",
+      "title": "Old Devil Moon (Remastered 1998)",
+      "duration": 237,
+      "channel": "Frank Sinatra",
       "availability": "public"
     },
     {
@@ -132,11 +135,6 @@
       "duration": 254,
       "channel": "Bill Evans",
       "availability": "public"
-    },
-    {
-      "id": "-mKrLBF-Af0",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] -mKrLBF-Af0: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "-mZ54FJ6h-k",
@@ -275,16 +273,27 @@
       "availability": "public"
     },
     {
-      "id": "0Oo8XNKHTac",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 0Oo8XNKHTac: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "0RyTTHPUCnA",
       "status": "available",
       "title": "Turnaround",
       "duration": 729,
       "channel": "Paul Bley - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "0S1caw4kmmg",
+      "status": "available",
+      "title": "I cried for you",
+      "duration": 194,
+      "channel": "Billie Holiday",
+      "availability": "public"
+    },
+    {
+      "id": "0TLEPQZIVOg",
+      "status": "available",
+      "title": "Thelonious Monk - Brilliant Corners",
+      "duration": 468,
+      "channel": "MasterXelpud",
       "availability": "public"
     },
     {
@@ -368,21 +377,19 @@
       "availability": "public"
     },
     {
-      "id": "0l-9cEYDGpA",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 0l-9cEYDGpA: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
-      "id": "0mGQiYmaqOo",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 0mGQiYmaqOo: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "0mda9YOqOgU",
       "status": "available",
       "title": "Cup Bearers",
       "duration": 249,
       "channel": "Tommy Flanagan - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "0nhLYpMSnEs",
+      "status": "available",
+      "title": "Stars Fell On Alabama",
+      "duration": 214,
+      "channel": "Ella Fitzgerald",
       "availability": "public"
     },
     {
@@ -407,6 +414,22 @@
       "title": "Soul Station - Hank Mobley [Transcription]",
       "duration": 287,
       "channel": "Alexander Ioakim Music",
+      "availability": "public"
+    },
+    {
+      "id": "1-qY58CB00U",
+      "status": "available",
+      "title": "Billie Holiday - Crazy He Calls Me (Audio)",
+      "duration": 185,
+      "channel": "Billie Holiday",
+      "availability": "public"
+    },
+    {
+      "id": "10xeqrtK5Lw",
+      "status": "available",
+      "title": "George Gershwin : Porgy and Bess - \"My Man's Gone Now\"-Laure_Garnier_C\u00e9lia_Oneto_Bensaid_George_G...",
+      "duration": 242,
+      "channel": "France Musique concerts",
       "availability": "public"
     },
     {
@@ -450,11 +473,6 @@
       "availability": "public"
     },
     {
-      "id": "1N3UCotngIM",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 1N3UCotngIM: This video is not available\n"
-    },
-    {
       "id": "1RkfU1Z-oMY",
       "status": "available",
       "title": "Milt Jackson - Don't Get Around Much Anymore",
@@ -487,22 +505,28 @@
       "availability": "public"
     },
     {
+      "id": "1bgFkeDLpSI",
+      "status": "available",
+      "title": "Ella Fitzgerald \"A-Tisket-A-Tasket\"",
+      "duration": 131,
+      "channel": "Some One Ella Fitzgerald",
+      "availability": "public"
+    },
+    {
+      "id": "1d3Jm-l9IvY",
+      "status": "available",
+      "title": "Bye Bye Blackbird by Ray Henderson, Coco York  vocals",
+      "duration": 318,
+      "channel": "American Voices",
+      "availability": "public"
+    },
+    {
       "id": "1e3TZZVXqXE",
       "status": "available",
       "title": "Soft Winds",
       "duration": 204,
       "channel": "AHMAD JAMAL - Official channel",
       "availability": "public"
-    },
-    {
-      "id": "1eUuhU09UM4",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 1eUuhU09UM4: This video is not available\n"
-    },
-    {
-      "id": "1gTrhSOuroc",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 1gTrhSOuroc: This video is not available\n"
     },
     {
       "id": "1hqT53lPqZM",
@@ -518,6 +542,14 @@
       "title": "Latin Genetics (1994 / Live Instrumental)",
       "duration": 275,
       "channel": "Charlie Haden - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "1qJU8G7gR_g",
+      "status": "available",
+      "title": "At Last",
+      "duration": 180,
+      "channel": "Etta James",
       "availability": "public"
     },
     {
@@ -593,6 +625,14 @@
       "availability": "public"
     },
     {
+      "id": "2FMb2tagOfg",
+      "status": "available",
+      "title": "on the Sunny side of the Street  - Jimmy McHugh",
+      "duration": 447,
+      "channel": "swing and score",
+      "availability": "public"
+    },
+    {
       "id": "2GrIlU46KMM",
       "status": "available",
       "title": "I Love You (Remastered)",
@@ -615,11 +655,6 @@
       "duration": 413,
       "channel": "AHMAD JAMAL - Official channel",
       "availability": "public"
-    },
-    {
-      "id": "2IGK7zxqvp8",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 2IGK7zxqvp8: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "2KncB5ZahUs",
@@ -670,6 +705,14 @@
       "availability": "public"
     },
     {
+      "id": "2d8XOmJOPSA",
+      "status": "available",
+      "title": "Where or When (Richard Rodgers, Lorenz Hart)",
+      "duration": 262,
+      "channel": "New World Records / CRi",
+      "availability": "public"
+    },
+    {
       "id": "2eKe_jYpE4s",
       "status": "available",
       "title": "Dat Dere",
@@ -715,6 +758,14 @@
       "title": "Yours Is My Heart Alone",
       "duration": 338,
       "channel": "Oscar Peterson (The Estate of Oscar Peterson)",
+      "availability": "public"
+    },
+    {
+      "id": "2w411rDPA_I",
+      "status": "available",
+      "title": "Tenderly (Remastered 2003)",
+      "duration": 320,
+      "channel": "Carmen McRae - Topic",
       "availability": "public"
     },
     {
@@ -820,11 +871,6 @@
       "duration": 771,
       "channel": "Kenny Barron - Topic",
       "availability": "public"
-    },
-    {
-      "id": "3ON24qmZHgA",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 3ON24qmZHgA: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "3U43s51Hpgo",
@@ -947,6 +993,14 @@
       "availability": "public"
     },
     {
+      "id": "3x3dmaci89Q",
+      "status": "available",
+      "title": "Here's That Rainy Day  (Johnny Burke  & James Van Heusen)",
+      "duration": 242,
+      "channel": "Marcel Rock",
+      "availability": "public"
+    },
+    {
       "id": "3xOqGu4SL9c",
       "status": "available",
       "title": "Wynton Marsalis - April in Paris",
@@ -1035,16 +1089,6 @@
       "availability": "public"
     },
     {
-      "id": "4M0RNjPpQc4",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 4M0RNjPpQc4: This video is not available\n"
-    },
-    {
-      "id": "4NdblLd5qOs",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 4NdblLd5qOs: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "4QL19LuGmBE",
       "status": "available",
       "title": "Bud Powell - Shaw Nuff",
@@ -1093,6 +1137,14 @@
       "availability": "public"
     },
     {
+      "id": "4crGNAZfxMA",
+      "status": "available",
+      "title": "Things Ain't What They Used to Be",
+      "duration": 192,
+      "channel": "Ella Fitzgerald",
+      "availability": "public"
+    },
+    {
       "id": "4dpareshspc",
       "status": "available",
       "title": "Zoot Sims - Night And Day (1950)",
@@ -1101,9 +1153,12 @@
       "availability": "public"
     },
     {
-      "id": "4h17GVlA58k",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 4h17GVlA58k: This video is unavailable\n"
+      "id": "4dyVE6MwjcE",
+      "status": "available",
+      "title": "Rhythm-A-Ning by Thelonious Monk from 'Thelonious In Action'",
+      "duration": 565,
+      "channel": "Thelonious Monk",
+      "availability": "public"
     },
     {
       "id": "4jFA_UcrkI8",
@@ -1120,11 +1175,6 @@
       "duration": 470,
       "channel": "VizZzDeuH",
       "availability": "public"
-    },
-    {
-      "id": "4oi25sZnios",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 4oi25sZnios: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "4qFgML8CCEE",
@@ -1175,17 +1225,20 @@
       "availability": "public"
     },
     {
+      "id": "53Z3oKVLkaM",
+      "status": "available",
+      "title": "It Never Entered My Mind (Remastered 1998)",
+      "duration": 162,
+      "channel": "Frank Sinatra",
+      "availability": "public"
+    },
+    {
       "id": "56-w291HYHU",
       "status": "available",
       "title": "My Romance",
       "duration": 286,
       "channel": "Ray Brown - Topic",
       "availability": "public"
-    },
-    {
-      "id": "56t34eTlVN4",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 56t34eTlVN4: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "5B-M3DBxQY4",
@@ -1201,6 +1254,14 @@
       "title": "Bolivar Blues",
       "duration": 138,
       "channel": "Paul Bley - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "5MKz-Yl8eKM",
+      "status": "available",
+      "title": "Them There Eyes (Maceo Pinkard / Doris Tauber & William Tracey) \u2013 Swing it Ela",
+      "duration": 188,
+      "channel": "ela southgate",
       "availability": "public"
     },
     {
@@ -1332,11 +1393,6 @@
       "availability": "public"
     },
     {
-      "id": "6HJOd5wOZTk",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 6HJOd5wOZTk: This video is not available\n"
-    },
-    {
       "id": "6Ll9GpL6NGI",
       "status": "available",
       "title": "Conception",
@@ -1350,6 +1406,14 @@
       "title": "Moanin'",
       "duration": 578,
       "channel": "Junior Mance - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "6U2YMHY6WNc",
+      "status": "available",
+      "title": "1944 HITS ARCHIVE: A Lovely Way To Spend An Evening - Frank Sinatra (a cappella)",
+      "duration": 193,
+      "channel": "The78Prof",
       "availability": "public"
     },
     {
@@ -1465,11 +1529,27 @@
       "availability": "public"
     },
     {
+      "id": "6xQxN5Sxndc",
+      "status": "available",
+      "title": "Ella Fitzgerald - A Night in Tunisia 1961",
+      "duration": 248,
+      "channel": "JazzBreakTV",
+      "availability": "public"
+    },
+    {
       "id": "719J-P4QBnQ",
       "status": "available",
       "title": "Buttercup",
       "duration": 180,
       "channel": "Bud Powell - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "75rZm9FPrL8",
+      "status": "available",
+      "title": "Wynton Marsalis - Bourbon Street Parade",
+      "duration": 193,
+      "channel": "Wynton Marsalis",
       "availability": "public"
     },
     {
@@ -1513,9 +1593,12 @@
       "availability": "public"
     },
     {
-      "id": "7U6aZlNwxUM",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 7U6aZlNwxUM: This video is not available\n"
+      "id": "7PYAD97nxnQ",
+      "status": "available",
+      "title": "In Your Own Sweet Way (Album Version)",
+      "duration": 298,
+      "channel": "Dave Brubeck",
+      "availability": "public"
     },
     {
       "id": "7VqsgrvX0ac",
@@ -1566,14 +1649,12 @@
       "availability": "public"
     },
     {
-      "id": "7mpCCb6SWBg",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 7mpCCb6SWBg: This video is not available\n"
-    },
-    {
-      "id": "7nqz6Zt2Gtc",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 7nqz6Zt2Gtc: This video is not available\n"
+      "id": "7kfYOGndVfU",
+      "status": "available",
+      "title": "Moondance (2013 Remaster)",
+      "duration": 274,
+      "channel": "Van Morrison",
+      "availability": "public"
     },
     {
       "id": "7u_aGZ8qyrI",
@@ -1632,6 +1713,14 @@
       "availability": "public"
     },
     {
+      "id": "8B1oIXGX0Io",
+      "status": "available",
+      "title": "Herbie Hancock - Cantaloupe Island",
+      "duration": 332,
+      "channel": "jazzhole13",
+      "availability": "public"
+    },
+    {
       "id": "8B3W29P7lD8",
       "status": "available",
       "title": "Benny Carter, Oscar Peterson ft. Joe Pass - Just Friends",
@@ -1661,6 +1750,14 @@
       "title": "Moose the Mooche",
       "duration": 392,
       "channel": "Bud Powell - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "8JZ7Ws2ArXo",
+      "status": "available",
+      "title": "Thelonious Monk - Ask Me Now",
+      "duration": 281,
+      "channel": "Praguedive",
       "availability": "public"
     },
     {
@@ -1736,11 +1833,27 @@
       "availability": "public"
     },
     {
+      "id": "8iiKxNOoWW0",
+      "status": "available",
+      "title": "Sarah Vaughan - In A Sentimental Mood (Roulette Records 1961)",
+      "duration": 250,
+      "channel": "RoundMidnightTV",
+      "availability": "public"
+    },
+    {
       "id": "8jujOdT5lEo",
       "status": "available",
       "title": "Bill Evans Trio - Walking Up (Official Visualizer)",
       "duration": 299,
       "channel": "Bill Evans",
+      "availability": "public"
+    },
+    {
+      "id": "8nCCE1qzKVU",
+      "status": "available",
+      "title": "If I Were A Bell",
+      "duration": 144,
+      "channel": "Ella Fitzgerald",
       "availability": "public"
     },
     {
@@ -1864,16 +1977,6 @@
       "availability": "public"
     },
     {
-      "id": "9V5SXgQe2ic",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 9V5SXgQe2ic: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
-      "id": "9ZgEQ14o2JE",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 9ZgEQ14o2JE: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "9cNV8El4Oss",
       "status": "available",
       "title": "Joshua Redman (Blues Sunday)",
@@ -1890,17 +1993,36 @@
       "availability": "public"
     },
     {
+      "id": "9lc8W5o16aA",
+      "status": "available",
+      "title": "Without A Song",
+      "duration": 219,
+      "channel": "Frank Sinatra",
+      "availability": "public"
+    },
+    {
+      "id": "9mk3RYcd49U",
+      "status": "available",
+      "title": "I Didn't Know What Time It Was - Ella Fitzgerald",
+      "duration": 231,
+      "channel": "Michael C.",
+      "availability": "public"
+    },
+    {
+      "id": "9nJvHsq0zjY",
+      "status": "available",
+      "title": "Jerome Kern - All The Things You Are [1939]",
+      "duration": 160,
+      "channel": "Classic Mood Experience",
+      "availability": "public"
+    },
+    {
       "id": "9p7iz6zdNMY",
       "status": "available",
       "title": "Johnny Hodges & The Ellington Men - Early Morning Rock (HD) Officiel Seniors Jazz",
       "duration": 213,
       "channel": "Seniors Jazz",
       "availability": "public"
-    },
-    {
-      "id": "9qAPcEOaHYE",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] 9qAPcEOaHYE: This video is unavailable\n"
     },
     {
       "id": "9uOvCOTqqFE",
@@ -1933,11 +2055,6 @@
       "duration": 239,
       "channel": "Wynton Kelly - Topic",
       "availability": "public"
-    },
-    {
-      "id": "9xYaNixZGNo",
-      "status": "unavailable",
-      "error": "from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n"
     },
     {
       "id": "9ypJqdb1n6k",
@@ -2020,9 +2137,9 @@
       "availability": "public"
     },
     {
-      "id": "AVYVTjOVZEc",
+      "id": "AULNpnLhesc",
       "status": "unavailable",
-      "error": "ERROR: [youtube] AVYVTjOVZEc: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
+      "error": "ERROR: [youtube] AULNpnLhesc: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "AVvUKPFISZQ",
@@ -2033,9 +2150,12 @@
       "availability": "public"
     },
     {
-      "id": "AZc-77XTvP8",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] AZc-77XTvP8: This video is not available\n"
+      "id": "Aagh1cRTBj4",
+      "status": "available",
+      "title": "Lullaby of Birdland",
+      "duration": 136,
+      "channel": "Release - Topic",
+      "availability": "public"
     },
     {
       "id": "Ae2Dv6Mqclc",
@@ -2262,6 +2382,14 @@
       "availability": "public"
     },
     {
+      "id": "BliZDTeRgoY",
+      "status": "available",
+      "title": "Tadd Dameron Sextet - Our Delight",
+      "duration": 186,
+      "channel": "60otaku4",
+      "availability": "public"
+    },
+    {
       "id": "BnOfI-vy4Bc",
       "status": "available",
       "title": "Junior Mance Trio Nadja",
@@ -2310,11 +2438,6 @@
       "availability": "public"
     },
     {
-      "id": "Bz2gU3rjVKQ",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] Bz2gU3rjVKQ: This video is not available\n"
-    },
-    {
       "id": "C-nP4CCxPOo",
       "status": "available",
       "title": "Dolphin Dance",
@@ -2355,16 +2478,19 @@
       "availability": "public"
     },
     {
-      "id": "C4W1fMXX5Do",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] C4W1fMXX5Do: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "C8QpmjDs-_0",
       "status": "available",
       "title": "I'm Old Fashioned",
       "duration": 309,
       "channel": "AHMAD JAMAL - Official channel",
+      "availability": "public"
+    },
+    {
+      "id": "CDIOVj6ymho",
+      "status": "available",
+      "title": "Petite fleur",
+      "duration": 201,
+      "channel": "Sidney Bechet - Topic",
       "availability": "public"
     },
     {
@@ -2421,6 +2547,14 @@
       "title": "Surrey with the Fringe on Top",
       "duration": 417,
       "channel": "Kenny Barron - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "CWWO_VcdnHY",
+      "status": "available",
+      "title": "Goodbye Pork Pie Hat",
+      "duration": 288,
+      "channel": "Charles Mingus",
       "availability": "public"
     },
     {
@@ -2504,11 +2638,27 @@
       "availability": "public"
     },
     {
+      "id": "D7WIaXyE7A0",
+      "status": "available",
+      "title": "Bill Evans & Tony Bennett - Young and Foolish (Official Visualizer)",
+      "duration": 235,
+      "channel": "Bill Evans",
+      "availability": "public"
+    },
+    {
       "id": "DE6BYhB-tfM",
       "status": "available",
       "title": "Stan Getz, J.J Johnson - Blues in the Closet (Live)",
       "duration": 544,
       "channel": "Jazz Everyday!",
+      "availability": "public"
+    },
+    {
+      "id": "DFwWoXTMKrw",
+      "status": "available",
+      "title": "I Can't Get Started",
+      "duration": 215,
+      "channel": "Ella Fitzgerald",
       "availability": "public"
     },
     {
@@ -2534,16 +2684,6 @@
       "duration": 843,
       "channel": "Miles Davis",
       "availability": "public"
-    },
-    {
-      "id": "DTRJhAUxQvU",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] DTRJhAUxQvU: This video is not available\n"
-    },
-    {
-      "id": "DY1FjP_-Exg",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] DY1FjP_-Exg: This video is not available\n"
     },
     {
       "id": "DYXKMNLSUvI",
@@ -2576,16 +2716,6 @@
       "duration": 4380,
       "channel": "Frankie Bell",
       "availability": "public"
-    },
-    {
-      "id": "Dlvu1AXsd70",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] Dlvu1AXsd70: This video is not available\n"
-    },
-    {
-      "id": "DlwKZz6mRQs",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] DlwKZz6mRQs: This video is not available\n"
     },
     {
       "id": "DqCM-qeS1Lo",
@@ -2716,14 +2846,12 @@
       "availability": "public"
     },
     {
-      "id": "Eoo4TsmhBcc",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] Eoo4TsmhBcc: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
-      "id": "EpDBdur3ShE",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] EpDBdur3ShE: This video is not available\n"
+      "id": "EhXeVYCYAc4",
+      "status": "available",
+      "title": "Sweet Sue, Just You",
+      "duration": 202,
+      "channel": "Avalon Jazz Band - Topic",
+      "availability": "public"
     },
     {
       "id": "EsGBIHmk5LQ",
@@ -2742,17 +2870,20 @@
       "availability": "public"
     },
     {
+      "id": "EugYPRFsn5I",
+      "status": "available",
+      "title": "Comes Love (Sam H. Stept, Lew Brown & Charles Tobias) by Back Burner",
+      "duration": 241,
+      "channel": "Al B",
+      "availability": "public"
+    },
+    {
       "id": "Ev1-XmOiFDs",
       "status": "available",
       "title": "Good Bait",
       "duration": 535,
       "channel": "Junior Mance - Topic",
       "availability": "public"
-    },
-    {
-      "id": "EyucFAkWUic",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] EyucFAkWUic: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "EyveFo3KXuU",
@@ -2792,6 +2923,14 @@
       "title": "The Art Of Three - Stella By Starlight",
       "duration": 603,
       "channel": "jazzyell / \u30b8\u30e3\u30ba\u30a8\u30fc\u30eb",
+      "availability": "public"
+    },
+    {
+      "id": "FEYeHFBUI9Q",
+      "status": "available",
+      "title": "1931 HITS ARCHIVE: Sweet And Lovely - Gus Arnheim (Donald Novis, vocal)",
+      "duration": 214,
+      "channel": "The78Prof",
       "availability": "public"
     },
     {
@@ -2835,6 +2974,14 @@
       "availability": "public"
     },
     {
+      "id": "FUTH1plKYhw",
+      "status": "available",
+      "title": "C\u00e9line Dion - When I Fall In Love (Official Video) ft. Clive Griffin",
+      "duration": 259,
+      "channel": "C\u00e9line Dion",
+      "availability": "public"
+    },
+    {
       "id": "FZhxCb5AjhU",
       "status": "available",
       "title": "Sometimes I'm Happy (Live At The London House, Chicago, 7/29/1961)",
@@ -2859,6 +3006,14 @@
       "availability": "public"
     },
     {
+      "id": "FiTjcM3_ZLM",
+      "status": "available",
+      "title": "Stan Getz   Luis Bonfa   Insensatez How Insensitive   YouTube",
+      "duration": 204,
+      "channel": "peaceful k",
+      "availability": "public"
+    },
+    {
       "id": "FiYkcWW9i-g",
       "status": "available",
       "title": "With Malice Toward None (Live)",
@@ -2867,11 +3022,32 @@
       "availability": "public"
     },
     {
+      "id": "FjEOnvvxylw",
+      "status": "unavailable",
+      "error": "ERROR: [youtube] FjEOnvvxylw: This video is not available\n"
+    },
+    {
+      "id": "Fkel3xlU20k",
+      "status": "available",
+      "title": "\"In a Mellow Tone\" - Benny Benack III ft. Bria Skonberg",
+      "duration": 339,
+      "channel": "Benny Benack III",
+      "availability": "public"
+    },
+    {
       "id": "FnZc-wekyFc",
       "status": "available",
       "title": "Michael Brecker - Nothing Personal",
       "duration": 332,
       "channel": "Asymmatrix",
+      "availability": "public"
+    },
+    {
+      "id": "FuHjgKQDofs",
+      "status": "available",
+      "title": "Thelonious Monk - In Walked Bud",
+      "duration": 685,
+      "channel": "Santoszzz",
       "availability": "public"
     },
     {
@@ -2904,6 +3080,14 @@
       "title": "All Of You (Remastered)",
       "duration": 490,
       "channel": "Bill Evans",
+      "availability": "public"
+    },
+    {
+      "id": "G7USMqAH8qk",
+      "status": "available",
+      "title": "Blues For Alice",
+      "duration": 166,
+      "channel": "Charlie Parker",
       "availability": "public"
     },
     {
@@ -2987,17 +3171,20 @@
       "availability": "public"
     },
     {
+      "id": "GeYsi9NDM9Y",
+      "status": "available",
+      "title": "Once I Loved",
+      "duration": 132,
+      "channel": "Astrud Gilberto",
+      "availability": "public"
+    },
+    {
       "id": "GiAsJxsM76M",
       "status": "available",
       "title": "On Green Dolphin Street (Live at the Blackhawk)",
       "duration": 243,
       "channel": "AHMAD JAMAL - Official channel",
       "availability": "public"
-    },
-    {
-      "id": "GiFgL9-XzCs",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] GiFgL9-XzCs: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "Gln5fiqfdJE",
@@ -3008,19 +3195,19 @@
       "availability": "public"
     },
     {
+      "id": "GoU8awG8erg",
+      "status": "available",
+      "title": "Come Sunday (From Black, Brown and Beige) (Accapella)",
+      "duration": 347,
+      "channel": "Duke Ellington - Topic",
+      "availability": "public"
+    },
+    {
       "id": "GozbmI5-6Zo",
       "status": "available",
       "title": "John Coltrane  -  Nature Boy _ JMC",
       "duration": 484,
       "channel": "djgiangi1973",
-      "availability": "public"
-    },
-    {
-      "id": "GrAlRsX5-wQ",
-      "status": "available",
-      "title": "Misterioso - Thelonious Monk Trio",
-      "duration": 388,
-      "channel": "johnnystaccata",
       "availability": "public"
     },
     {
@@ -3056,11 +3243,6 @@
       "availability": "public"
     },
     {
-      "id": "Gyi0ZU4en64",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] Gyi0ZU4en64: This video is not available\n"
-    },
-    {
       "id": "H3nNaD8g3QY",
       "status": "available",
       "title": "Pat Metheny & Dave Holland - All The Things You Are",
@@ -3085,11 +3267,6 @@
       "availability": "public"
     },
     {
-      "id": "HJkmT-9CkXg",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] HJkmT-9CkXg: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "HNpm6ZMhTDQ",
       "status": "available",
       "title": "Chick Corea \u2013 The Chick Corea Akoustic Band (1989)",
@@ -3098,11 +3275,27 @@
       "availability": "public"
     },
     {
+      "id": "HOoZ6zo8HAQ",
+      "status": "available",
+      "title": "Moose the Mooche by Charlie Parker",
+      "duration": 184,
+      "channel": "MusicalProgrammer",
+      "availability": "public"
+    },
+    {
       "id": "HPbe7FuPzrA",
       "status": "available",
       "title": "Benny Carter; Long Ago And Far Away",
       "duration": 186,
       "channel": "The Music Archive",
+      "availability": "public"
+    },
+    {
+      "id": "HQ9FaXu55l0",
+      "status": "available",
+      "title": "SAINT LOUIS BLUES ( W. C. Handy classic blues) music live video by Bad Apples Blues: lyrics & notes",
+      "duration": 300,
+      "channel": "BAD APPLES BLUES",
       "availability": "public"
     },
     {
@@ -3138,6 +3331,14 @@
       "availability": "public"
     },
     {
+      "id": "HafQ0B36ZIQ",
+      "status": "available",
+      "title": "Charles Mingus - Nostalgia In Times Square",
+      "duration": 738,
+      "channel": "HerkulTuberkul",
+      "availability": "public"
+    },
+    {
       "id": "Hafqfa_3a6M",
       "status": "available",
       "title": "Tone for Joan's Bones",
@@ -3159,6 +3360,14 @@
       "title": "Woody Shaw ~ Imagination",
       "duration": 445,
       "channel": "Felix Offenbach",
+      "availability": "public"
+    },
+    {
+      "id": "HdP0Xma4pSw",
+      "status": "available",
+      "title": "Miles Davis - Boplicity",
+      "duration": 186,
+      "channel": "Miles Davis",
       "availability": "public"
     },
     {
@@ -3200,11 +3409,6 @@
       "duration": 378,
       "channel": "Keith Jarrett",
       "availability": "public"
-    },
-    {
-      "id": "Hp5B64jXbu0",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] Hp5B64jXbu0: This video is unavailable\n"
     },
     {
       "id": "Hr2MO_PKbJg",
@@ -3260,6 +3464,14 @@
       "title": "Off Minor",
       "duration": 541,
       "channel": "Cedar Walton - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "IAN_jLnD_Q8",
+      "status": "available",
+      "title": "All or Nothing at All",
+      "duration": 239,
+      "channel": "Frank Sinatra",
       "availability": "public"
     },
     {
@@ -3343,6 +3555,30 @@
       "availability": "public"
     },
     {
+      "id": "IazJ9Y7ew-o",
+      "status": "available",
+      "title": "Don\u2019t Take Your Love From Me",
+      "duration": 248,
+      "channel": "Frank Sinatra",
+      "availability": "public"
+    },
+    {
+      "id": "IfpzUTjBM88",
+      "status": "available",
+      "title": "Ella Fitzgerald - A Foggy Day (Ella Sings The George and Ira Gershwin Songbook)",
+      "duration": 216,
+      "channel": "Phillip Primrose",
+      "availability": "public"
+    },
+    {
+      "id": "IkfBhi8Ajnc",
+      "status": "available",
+      "title": "Ella Fitzgerald - I Didn't Know About You",
+      "duration": 253,
+      "channel": "Praguedive",
+      "availability": "public"
+    },
+    {
       "id": "IlKTxP7rPkY",
       "status": "available",
       "title": "Impressions",
@@ -3357,11 +3593,6 @@
       "duration": 519,
       "channel": "Junior Mance & Floating Jazz Festival Trio - Topic",
       "availability": "public"
-    },
-    {
-      "id": "Is3Evth1pT0",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] Is3Evth1pT0: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "Iw72DzZTgqc",
@@ -3412,11 +3643,6 @@
       "availability": "public"
     },
     {
-      "id": "J9ms7sJp8l8",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] J9ms7sJp8l8: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "JAYf2_0P24w",
       "status": "available",
       "title": "Herbie\u0332 N\u0332i\u0332c\u0332h\u0332o\u0332ls\u0332 \u2013 \u0332T\u0332h\u0332e C\u0332o\u0332m\u0332p\u0332l\u0332e\u0332t\u0332e Bl\u0332u\u0332e N\u0332o\u0332te\u0332 Re\u0332c\u0332o\u0332r\u0332din\u0332g\u0332s (\u03321\u03329\u03325\u03325\u0332-\u03325\u03326\u0332)\u0332",
@@ -3441,17 +3667,20 @@
       "availability": "public"
     },
     {
+      "id": "JHBSgRue-O8",
+      "status": "available",
+      "title": "Fats Waller - The Jitterbug Waltz",
+      "duration": 204,
+      "channel": "Dominik Feri",
+      "availability": "public"
+    },
+    {
       "id": "JJOWNoe-CXY",
       "status": "available",
       "title": "Stella by Starlight (Live)",
       "duration": 286,
       "channel": "Oscar Peterson (The Estate of Oscar Peterson)",
       "availability": "public"
-    },
-    {
-      "id": "JTXANGF4Sgo",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] JTXANGF4Sgo: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "JU7sxNyv8JE",
@@ -3476,11 +3705,6 @@
       "duration": 366,
       "channel": "SUNNY CHOI (Jazz Pianist)",
       "availability": "public"
-    },
-    {
-      "id": "JbmECk4nGBA",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] JbmECk4nGBA: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "JcQvmLDfzr0",
@@ -3539,11 +3763,6 @@
       "availability": "public"
     },
     {
-      "id": "JvZFvVpKLmU",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] JvZFvVpKLmU: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "JydoFdU7Qb0",
       "status": "available",
       "title": "McCoy Tyner Remembering John",
@@ -3592,11 +3811,6 @@
       "availability": "public"
     },
     {
-      "id": "K3Z7LFUObXA",
-      "status": "unavailable",
-      "error": "from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n"
-    },
-    {
       "id": "K4M6TjD6LqM",
       "status": "available",
       "title": "It Might as Well Be Spring (Remastered)",
@@ -3626,6 +3840,14 @@
       "title": "Louie Bellson, Ray Brown & Paul Smith \u00d7 Intensive Care",
       "duration": 2086,
       "channel": "mistermister668",
+      "availability": "public"
+    },
+    {
+      "id": "KJUe0FIItVI",
+      "status": "available",
+      "title": "Julie London  - You And The Night And The Music",
+      "duration": 162,
+      "channel": "amce7946",
       "availability": "public"
     },
     {
@@ -3691,11 +3913,6 @@
       "duration": 284,
       "channel": "Hank Jones - Topic",
       "availability": "public"
-    },
-    {
-      "id": "KedeNiTDHe0",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] KedeNiTDHe0: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "KjPEU2gh8ac",
@@ -3786,6 +4003,14 @@
       "availability": "public"
     },
     {
+      "id": "L3wdu47_5W4",
+      "status": "available",
+      "title": "1928 HITS ARCHIVE: Crazy Rhythm  - Roger Wolfe Kahn (Franklyn Baur, vocal)",
+      "duration": 188,
+      "channel": "The78Prof",
+      "availability": "public"
+    },
+    {
       "id": "L4izvj9upMA",
       "status": "available",
       "title": "Blue Mance",
@@ -3831,6 +4056,14 @@
       "title": "Walkin'",
       "duration": 601,
       "channel": "Junior Mance - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "Lbh8RUfAkA0",
+      "status": "available",
+      "title": "1942 HITS ARCHIVE: Flying Home - Lionel Hampton (1942 Decca version)",
+      "duration": 191,
+      "channel": "The78Prof",
       "availability": "public"
     },
     {
@@ -3904,11 +4137,6 @@
       "duration": 633,
       "channel": "AHMAD JAMAL - Official channel",
       "availability": "public"
-    },
-    {
-      "id": "M1651CRZxP4",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] M1651CRZxP4: This video is not available\n"
     },
     {
       "id": "M1tgir76cfA",
@@ -3989,11 +4217,6 @@
       "duration": 371,
       "channel": "Sonny Clark - Topic",
       "availability": "public"
-    },
-    {
-      "id": "MR9F2MuRQzU",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] MR9F2MuRQzU: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "MUJq5VmslEI",
@@ -4108,6 +4331,14 @@
       "availability": "public"
     },
     {
+      "id": "NBzh-8SKB2U",
+      "status": "available",
+      "title": "Thelonious Monk - Bemsha Swing",
+      "duration": 464,
+      "channel": "MasterXelpud",
+      "availability": "public"
+    },
+    {
       "id": "NEdrFbs5Rvg",
       "status": "available",
       "title": "John Hicks Trio (Buster Williams & Louis Hayes) - Fly, Little Bird, Fly (2006 Chesky Records)",
@@ -4172,6 +4403,14 @@
       "availability": "public"
     },
     {
+      "id": "NYRtF3fNkGQ",
+      "status": "available",
+      "title": "I Got Rhythm",
+      "duration": 191,
+      "channel": "Ella Fitzgerald",
+      "availability": "public"
+    },
+    {
       "id": "NYj61DQzaQs",
       "status": "available",
       "title": "Off Minor (Rudy Van Gelder 24-Bit Mastering / 1998 Digital Remaster)",
@@ -4226,11 +4465,6 @@
       "duration": 271,
       "channel": "Bobby Timmons - Topic",
       "availability": "public"
-    },
-    {
-      "id": "Nz726tNGxGY",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] Nz726tNGxGY: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "NzSYLDLqDew",
@@ -4305,6 +4539,14 @@
       "availability": "public"
     },
     {
+      "id": "OOR7bI5_-Do",
+      "status": "available",
+      "title": "Good Bait (2013 - Remaster)",
+      "duration": 327,
+      "channel": "Nina Simone",
+      "availability": "public"
+    },
+    {
       "id": "OWJfBotAnOg",
       "status": "available",
       "title": "Turn Around / When Will The Blues Leave (1994 / Live Instrumental)",
@@ -4337,6 +4579,14 @@
       "availability": "public"
     },
     {
+      "id": "Oi4G6UmYK9U",
+      "status": "available",
+      "title": "Toots Thielemans - Bluesette (1964)",
+      "duration": 171,
+      "channel": "Eccentricon",
+      "availability": "public"
+    },
+    {
       "id": "OirOwmRUT0I",
       "status": "available",
       "title": "Soft Winds (Remastered)",
@@ -4361,17 +4611,20 @@
       "availability": "public"
     },
     {
+      "id": "Opg1hW7yOf8",
+      "status": "available",
+      "title": "Victor Young & his orchestra - Lullaby of the Leaves (1932)",
+      "duration": 187,
+      "channel": "RobinsRareRecordings",
+      "availability": "public"
+    },
+    {
       "id": "Os8iK4oCNtw",
       "status": "available",
       "title": "Hank Jones 04 \"Hank's Blues\"",
       "duration": 375,
       "channel": "Penta Shack-G",
       "availability": "public"
-    },
-    {
-      "id": "OtZXJKaczNw",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] OtZXJKaczNw: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "Oto7EzJb9OU",
@@ -4430,6 +4683,14 @@
       "availability": "public"
     },
     {
+      "id": "P1SoOUQ0H8Y",
+      "status": "available",
+      "title": "Sarah Vaughan & Count Basie Orchestra - Darn That Dream (Mercury Records 1958)",
+      "duration": 235,
+      "channel": "RoundMidnightTV",
+      "availability": "public"
+    },
+    {
       "id": "P5eyz_qld-o",
       "status": "available",
       "title": "Take The \"A\" Train (Live)",
@@ -4470,11 +4731,6 @@
       "availability": "public"
     },
     {
-      "id": "PB3EHW5AxWU",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] PB3EHW5AxWU: This video is not available\n"
-    },
-    {
       "id": "PB3RKwRofVw",
       "status": "available",
       "title": "Chi-town (aka Gem)",
@@ -4489,6 +4745,11 @@
       "duration": 412,
       "channel": "Bill Evans",
       "availability": "public"
+    },
+    {
+      "id": "PF-dDd-SCv0",
+      "status": "unavailable",
+      "error": "ERROR: [youtube] PF-dDd-SCv0: This video is not available\n"
     },
     {
       "id": "PFBwe-LUdkE",
@@ -4523,6 +4784,14 @@
       "availability": "public"
     },
     {
+      "id": "POXvY53pJcQ",
+      "status": "available",
+      "title": "Stan Getz & Joao Gilberto - So Danco Samba",
+      "duration": 226,
+      "channel": "declique",
+      "availability": "public"
+    },
+    {
       "id": "PSXbeKWkPD4",
       "status": "available",
       "title": "Very Early",
@@ -4531,9 +4800,20 @@
       "availability": "public"
     },
     {
-      "id": "PVRbTLeNuZk",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] PVRbTLeNuZk: This video is not available\n"
+      "id": "PXBq_BnEmS4",
+      "status": "available",
+      "title": "Walkin' Shoes",
+      "duration": 193,
+      "channel": "Gerry Mulligan - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "PiVig3h4JGc",
+      "status": "available",
+      "title": "Maria Grever, What a Difference a Day Made",
+      "duration": 277,
+      "channel": "First Inversion",
+      "availability": "public"
     },
     {
       "id": "PlV8-zMyD9Q",
@@ -4560,16 +4840,27 @@
       "availability": "public"
     },
     {
-      "id": "PtXXJX3Qfmw",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] PtXXJX3Qfmw: This video is unavailable\n"
-    },
-    {
       "id": "PvXfoqTQ81o",
       "status": "available",
       "title": "Mino Perhaps",
       "duration": 402,
       "channel": "Tommy Flanagan - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "PxakU0ZwNWE",
+      "status": "available",
+      "title": "Barbra Streisand - \"When The Sun Comes Out\"",
+      "duration": 154,
+      "channel": "The Ed Sullivan Show",
+      "availability": "public"
+    },
+    {
+      "id": "Pxs3jGy9k9w",
+      "status": "available",
+      "title": "Ray Charles - Come Rain or Come Shine",
+      "duration": 222,
+      "channel": "Jelle van de Wall",
       "availability": "public"
     },
     {
@@ -4741,16 +5032,19 @@
       "availability": "public"
     },
     {
-      "id": "Qtl_J0utk1Q",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] Qtl_J0utk1Q: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "QuHtFJflB1Y",
       "status": "available",
       "title": "Evening Trane",
       "duration": 400,
       "channel": "Hampton Hawes - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "QwyK7dNr4ag",
+      "status": "available",
+      "title": "Frank Sinatra \"Oh! Look at Me Now\"",
+      "duration": 169,
+      "channel": "catman916",
       "availability": "public"
     },
     {
@@ -4810,6 +5104,14 @@
       "availability": "public"
     },
     {
+      "id": "RRUlxvdy1iw",
+      "status": "available",
+      "title": "Billie Holiday - Lover, Come Back To Me (Clef Records 1952)",
+      "duration": 219,
+      "channel": "RoundMidnightTV",
+      "availability": "public"
+    },
+    {
       "id": "RSNfFmkgnQ8",
       "status": "available",
       "title": "34 Skidoo",
@@ -4856,11 +5158,6 @@
       "duration": 514,
       "channel": "Kenny Barron - Topic",
       "availability": "public"
-    },
-    {
-      "id": "Rxuxeh-WJV0",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] Rxuxeh-WJV0: This video is not available\n"
     },
     {
       "id": "S1GrP6thz-k",
@@ -4927,6 +5224,14 @@
       "availability": "public"
     },
     {
+      "id": "SRm08pVt-xc",
+      "status": "available",
+      "title": "Tony Bennett, Norah Jones - Speak Low (from Duets II: The Great Performances)",
+      "duration": 235,
+      "channel": "Tony Bennett",
+      "availability": "public"
+    },
+    {
       "id": "STWRXZpDPA4",
       "status": "available",
       "title": "Just One Of Those Things",
@@ -4975,11 +5280,6 @@
       "availability": "public"
     },
     {
-      "id": "Sf68w2o9Z4A",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] Sf68w2o9Z4A: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "SjJzM3Mp9fs",
       "status": "available",
       "title": "Days Of Wine And Roses",
@@ -4994,11 +5294,6 @@
       "duration": 259,
       "channel": "Philipp Moehrke",
       "availability": "public"
-    },
-    {
-      "id": "SmW1DutkaYI",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] SmW1DutkaYI: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "SmsjfTBjTOo",
@@ -5062,6 +5357,14 @@
       "title": "How Come You Do Me?",
       "duration": 387,
       "channel": "Ray Brown - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "T5za5qloVPo",
+      "status": "available",
+      "title": "'Day Dream' - Sarah Vaughan",
+      "duration": 304,
+      "channel": "themixedemotions",
       "availability": "public"
     },
     {
@@ -5145,11 +5448,6 @@
       "availability": "public"
     },
     {
-      "id": "TYpa0I_qZHI",
-      "status": "unavailable",
-      "error": "from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies\n"
-    },
-    {
       "id": "TdzUpHE5HW4",
       "status": "available",
       "title": "Bleeker Street Team",
@@ -5206,11 +5504,6 @@
       "availability": "public"
     },
     {
-      "id": "Txn4Cs-Bz6Q",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] Txn4Cs-Bz6Q: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "TxtQd7B0vPY",
       "status": "available",
       "title": "Carioca",
@@ -5233,11 +5526,6 @@
       "duration": 563,
       "channel": "Joe Lovano",
       "availability": "public"
-    },
-    {
-      "id": "U8VmrkjX7HI",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] U8VmrkjX7HI: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "U8aAiM585p8",
@@ -5320,6 +5608,14 @@
       "availability": "public"
     },
     {
+      "id": "UnPMoAb4y8U",
+      "status": "available",
+      "title": "Otis Redding - Try A Little Tenderness",
+      "duration": 201,
+      "channel": "Negro Paris",
+      "availability": "public"
+    },
+    {
       "id": "UnvyZ2BDymI",
       "status": "available",
       "title": "You Stepped Out Of A Dream",
@@ -5328,9 +5624,12 @@
       "availability": "public"
     },
     {
-      "id": "UrSSktboN_4",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] UrSSktboN_4: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
+      "id": "UpqHy8rVwmI",
+      "status": "available",
+      "title": "\"If I Loved You\" from Rodgers and Hammerstein's Carousel",
+      "duration": 248,
+      "channel": "5thAvenueTheatre",
+      "availability": "public"
     },
     {
       "id": "UvV_06SxF_c",
@@ -5349,27 +5648,12 @@
       "availability": "public"
     },
     {
-      "id": "UyMttWr5Qbk",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] UyMttWr5Qbk: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
-      "id": "V0haZEpF4jA",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] V0haZEpF4jA: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "V2qvtFGVXsM",
       "status": "available",
       "title": "Know Not One",
       "duration": 476,
       "channel": "Bobby Timmons - Topic",
       "availability": "public"
-    },
-    {
-      "id": "V3eQ2DBRVio",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] V3eQ2DBRVio: This video is not available\n"
     },
     {
       "id": "V5xV05G8MDU",
@@ -5380,9 +5664,12 @@
       "availability": "public"
     },
     {
-      "id": "V6vFgzw0KmM",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] V6vFgzw0KmM: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
+      "id": "V7Ib7jCH8xE",
+      "status": "available",
+      "title": "Willow Weep For Me",
+      "duration": 240,
+      "channel": "Ella Fitzgerald",
+      "availability": "public"
     },
     {
       "id": "V8YILhgDx6Y",
@@ -5390,6 +5677,14 @@
       "title": "Dave Holland The Oracle Kevin Eubanks Steve Coleman Marvin Smitty Smith",
       "duration": 875,
       "channel": "metamorphosis67",
+      "availability": "public"
+    },
+    {
+      "id": "VD3iEhgrIdA",
+      "status": "available",
+      "title": "Blues in the night My mama done tol' me)  Ella Fitzgerald",
+      "duration": 432,
+      "channel": "Philip Grant",
       "availability": "public"
     },
     {
@@ -5433,11 +5728,6 @@
       "availability": "public"
     },
     {
-      "id": "VJTF3-6n5yo",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] VJTF3-6n5yo: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "VOVXSE3f_Ow",
       "status": "available",
       "title": "Mighty Cool Penthouse",
@@ -5470,27 +5760,12 @@
       "availability": "public"
     },
     {
-      "id": "VYOsQj-idpg",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] VYOsQj-idpg: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
-      "id": "VZr22HTlxzs",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] VZr22HTlxzs: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "VdwezrfNNEU",
       "status": "available",
       "title": "Anthropology (Live)",
       "duration": 476,
       "channel": "Stanley Cowell - Topic",
       "availability": "public"
-    },
-    {
-      "id": "VecvJjbaM88",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] VecvJjbaM88: This video is not available\n"
     },
     {
       "id": "Vf1aEkvGiEs",
@@ -5581,16 +5856,19 @@
       "availability": "public"
     },
     {
-      "id": "WAOx2h3UqRs",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] WAOx2h3UqRs: This video is not available\n"
-    },
-    {
       "id": "WBHqXgA2lwE",
       "status": "available",
       "title": "Big Foot - Hampton Hawes Trio",
       "duration": 336,
       "channel": "johnnystaccata",
+      "availability": "public"
+    },
+    {
+      "id": "WBjeMUUoE_Y",
+      "status": "available",
+      "title": "Spring Is Here",
+      "duration": 220,
+      "channel": "Ella Fitzgerald",
       "availability": "public"
     },
     {
@@ -5632,11 +5910,6 @@
       "duration": 164,
       "channel": "Kenny Dorham",
       "availability": "public"
-    },
-    {
-      "id": "WUu6wdaqOc4",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] WUu6wdaqOc4: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "WUzL81O0dpA",
@@ -5685,11 +5958,6 @@
       "duration": 177,
       "channel": "JazzinJive",
       "availability": "public"
-    },
-    {
-      "id": "WoHQhbDxAcE",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] WoHQhbDxAcE: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "Woz_V-GX7Og",
@@ -5908,6 +6176,14 @@
       "availability": "public"
     },
     {
+      "id": "Xq9hu1WFcYM",
+      "status": "available",
+      "title": "If I Could Be With You One Hour Tonight",
+      "duration": 196,
+      "channel": "Seger Ellis - Topic",
+      "availability": "public"
+    },
+    {
       "id": "XrWmpgkH6ck",
       "status": "available",
       "title": "Minor Meeting",
@@ -5945,6 +6221,14 @@
       "title": "With Malice Towards None - John Hicks",
       "duration": 290,
       "channel": "Higurashi Ryuichi",
+      "availability": "public"
+    },
+    {
+      "id": "YFham2Xu6nA",
+      "status": "available",
+      "title": "The Way You Look Tonight (2008 Remastered)",
+      "duration": 202,
+      "channel": "Frank Sinatra",
       "availability": "public"
     },
     {
@@ -6020,6 +6304,14 @@
       "availability": "unlisted"
     },
     {
+      "id": "YSxcZ9A2BpE",
+      "status": "available",
+      "title": "Nat King Cole - Blame It on My Youth (1956)",
+      "duration": 251,
+      "channel": "Classic Mood Experience",
+      "availability": "public"
+    },
+    {
       "id": "YTyCcrJ88K8",
       "status": "available",
       "title": "One For Majid (Live)",
@@ -6049,6 +6341,14 @@
       "title": "Blues for Nica - Kenny Drew Trio",
       "duration": 329,
       "channel": "johnnystaccata",
+      "availability": "public"
+    },
+    {
+      "id": "YbE7jf_Hp5w",
+      "status": "available",
+      "title": "Mongo Santamaria - Afro Blue",
+      "duration": 238,
+      "channel": "gd73",
       "availability": "public"
     },
     {
@@ -6100,9 +6400,20 @@
       "availability": "public"
     },
     {
-      "id": "YqUpcYtByFk",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] YqUpcYtByFk: This video is not available\n"
+      "id": "YlueDYTN7fM",
+      "status": "available",
+      "title": "You Took Advantage Of Me",
+      "duration": 208,
+      "channel": "Ella Fitzgerald",
+      "availability": "public"
+    },
+    {
+      "id": "YnZoCA4DM34",
+      "status": "available",
+      "title": "My Ship",
+      "duration": 268,
+      "channel": "Ella Fitzgerald",
+      "availability": "public"
     },
     {
       "id": "YqzWZJF54Tk",
@@ -6110,6 +6421,22 @@
       "title": "Weaver Of Dreams",
       "duration": 426,
       "channel": "Cedar Walton - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "YsGjFh1ke44",
+      "status": "available",
+      "title": "Taco - Puttin' On The Ritz (Official Video)",
+      "duration": 273,
+      "channel": "Taco",
+      "availability": "public"
+    },
+    {
+      "id": "Ysw4svDmcxc",
+      "status": "available",
+      "title": "I Left My Heart in San Francisco",
+      "duration": 171,
+      "channel": "Tony Bennett",
       "availability": "public"
     },
     {
@@ -6193,11 +6520,6 @@
       "availability": "public"
     },
     {
-      "id": "ZTJkUU7QahM",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] ZTJkUU7QahM: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "ZZGYgfGFDoA",
       "status": "available",
       "title": "I Can't Get Started (Live)",
@@ -6254,11 +6576,6 @@
       "availability": "public"
     },
     {
-      "id": "Zx2MyCdsH00",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] Zx2MyCdsH00: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "_0j356dm1GQ",
       "status": "available",
       "title": "Coleman Hawkins   Perdido",
@@ -6272,6 +6589,22 @@
       "title": "The Art Of Three - Bouncin' With Bud",
       "duration": 464,
       "channel": "jazzyell / \u30b8\u30e3\u30ba\u30a8\u30fc\u30eb",
+      "availability": "public"
+    },
+    {
+      "id": "_3vpiTgG59A",
+      "status": "available",
+      "title": "Art Blakey - Dat Dere",
+      "duration": 527,
+      "channel": "MasterXelpud",
+      "availability": "public"
+    },
+    {
+      "id": "_40V2lcxM7k",
+      "status": "available",
+      "title": "Blue Monk, Thelonius Monk",
+      "duration": 613,
+      "channel": "inations",
       "availability": "public"
     },
     {
@@ -6347,11 +6680,6 @@
       "availability": "public"
     },
     {
-      "id": "_VqidL-ByqE",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] _VqidL-ByqE: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "_adR3Y6tyuc",
       "status": "available",
       "title": "John Hicks - My Monday Date",
@@ -6368,6 +6696,14 @@
       "availability": "public"
     },
     {
+      "id": "_o7RBW-T_Cc",
+      "status": "available",
+      "title": "BILLY STRAYHORN  Blood Count JOHNNY HODGES & DUKE ELLINGTON",
+      "duration": 262,
+      "channel": "roger bridgland",
+      "availability": "public"
+    },
+    {
       "id": "_qCsFgN4oMM",
       "status": "available",
       "title": "I'm Confessin'",
@@ -6376,11 +6712,35 @@
       "availability": "public"
     },
     {
+      "id": "_qvLHOat38Y",
+      "status": "available",
+      "title": "Don't Worry 'Bout Me",
+      "duration": 203,
+      "channel": "Thore Ehrling Orchestra - Topic",
+      "availability": "public"
+    },
+    {
       "id": "_y4Ii58zFds",
       "status": "available",
       "title": "Beat Out One",
       "duration": 328,
       "channel": "AHMAD JAMAL - Official channel",
+      "availability": "public"
+    },
+    {
+      "id": "a-GTnjXQgMs",
+      "status": "available",
+      "title": "They Didn't Believe Me",
+      "duration": 142,
+      "channel": "Julie London - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "a18c1D5Oj6Q",
+      "status": "available",
+      "title": "Lazy River (Remastered 2002)",
+      "duration": 194,
+      "channel": "Hoagy Carmichael - Topic",
       "availability": "public"
     },
     {
@@ -6408,6 +6768,14 @@
       "availability": "public"
     },
     {
+      "id": "aB6QHL3iofA",
+      "status": "available",
+      "title": "Catherine Russell - Blue and Sentimental (Official Video)",
+      "duration": 198,
+      "channel": "Catherine Russell",
+      "availability": "public"
+    },
+    {
       "id": "aFVccwZ2NVw",
       "status": "available",
       "title": "Autumn Leaves (Bonus Track)",
@@ -6416,16 +6784,19 @@
       "availability": "public"
     },
     {
-      "id": "aHnioZVszhE",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] aHnioZVszhE: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "aPiqLRUA4xk",
       "status": "available",
       "title": "St. Thomas",
       "duration": 449,
       "channel": "Cedar Walton - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "aUYHvg58U4s",
+      "status": "available",
+      "title": "Walter Donaldson, Gus Kahn - Makin' Whoopee HQ",
+      "duration": 174,
+      "channel": "FindThisTune",
       "availability": "public"
     },
     {
@@ -6645,11 +7016,6 @@
       "availability": "public"
     },
     {
-      "id": "bdt0ftMYXzc",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] bdt0ftMYXzc: This video is not available\n"
-    },
-    {
       "id": "bgWj2NpDG5Q",
       "status": "available",
       "title": "Keith Jarrett Trio - Five Brothers",
@@ -6682,11 +7048,6 @@
       "availability": "public"
     },
     {
-      "id": "c37jjDzjk7M",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] c37jjDzjk7M: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "c3SAyI9TiS4",
       "status": "available",
       "title": "Softly, As in a Morning Sunrise",
@@ -6716,6 +7077,14 @@
       "title": "How Deep Is The Ocean",
       "duration": 500,
       "channel": "Kenny Barron - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "cEFHBKLsbxc",
+      "status": "available",
+      "title": "Dee Dee Bridgewater / Nica's Dream",
+      "duration": 315,
+      "channel": "Black Miles",
       "availability": "public"
     },
     {
@@ -6943,9 +7312,12 @@
       "availability": "public"
     },
     {
-      "id": "dYjPiTHzoXs",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] dYjPiTHzoXs: This video is not available\n"
+      "id": "dYuKmmhXbJE",
+      "status": "available",
+      "title": "There'll Be Some Changes Made",
+      "duration": 189,
+      "channel": "Peggy Lee",
+      "availability": "public"
     },
     {
       "id": "ddBJiXtp-NM",
@@ -6972,6 +7344,14 @@
       "availability": "public"
     },
     {
+      "id": "djwsBmqtBTw",
+      "status": "available",
+      "title": "Oliver Wallace, Peggy Lee - He's a Tramp (From \"Lady and the Tramp\"/Sing-Along)",
+      "duration": 95,
+      "channel": "DisneyMusicVEVO",
+      "availability": "public"
+    },
+    {
       "id": "dkdg4_WrY_4",
       "status": "available",
       "title": "I Ain't Got Nobody (Remastered 2016)",
@@ -6993,6 +7373,14 @@
       "title": "Clifford Brown & Max Roach - Joy Spring",
       "duration": 411,
       "channel": "Santoszzz",
+      "availability": "public"
+    },
+    {
+      "id": "dvdQYSWOobc",
+      "status": "available",
+      "title": "Au Privave - Charlie Parker",
+      "duration": 159,
+      "channel": "Fe Motta",
       "availability": "public"
     },
     {
@@ -7036,11 +7424,6 @@
       "availability": "public"
     },
     {
-      "id": "eLobMKOmPuM",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] eLobMKOmPuM: This video is unavailable\n"
-    },
-    {
       "id": "eRP2ybKy2RY",
       "status": "available",
       "title": "I Didn't Know What Time It Was (Live)",
@@ -7049,9 +7432,12 @@
       "availability": "public"
     },
     {
-      "id": "eVeGH6JC-eE",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] eVeGH6JC-eE: This video is unavailable\n"
+      "id": "eUBKfk_CUoI",
+      "status": "available",
+      "title": "No Moon At All",
+      "duration": 159,
+      "channel": "Ella Fitzgerald",
+      "availability": "public"
     },
     {
       "id": "eYMfrrdwrdE",
@@ -7158,6 +7544,14 @@
       "availability": "public"
     },
     {
+      "id": "etWKLj28zIM",
+      "status": "available",
+      "title": "Love Is Here To Stay",
+      "duration": 238,
+      "channel": "Ella Fitzgerald",
+      "availability": "public"
+    },
+    {
       "id": "euft-JZ6qy4",
       "status": "available",
       "title": "Well You Needn't",
@@ -7206,11 +7600,24 @@
       "availability": "public"
     },
     {
+      "id": "f8hDKJP9_p0",
+      "status": "unavailable",
+      "error": "ERROR: [youtube] f8hDKJP9_p0: This video is unavailable\n"
+    },
+    {
       "id": "fGNg1Z5J0VQ",
       "status": "available",
       "title": "Flanagans Shenanigans",
       "duration": 316,
       "channel": "Tommy Flanagan - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "fHjZQb-kGek",
+      "status": "available",
+      "title": "Louis Armstrong - A Kiss to Build a Dream On",
+      "duration": 185,
+      "channel": "4z73c",
       "availability": "public"
     },
     {
@@ -7310,6 +7717,14 @@
       "availability": "public"
     },
     {
+      "id": "fue4mYwJjeU",
+      "status": "available",
+      "title": "My One And Only Love",
+      "duration": 295,
+      "channel": "John Coltrane",
+      "availability": "public"
+    },
+    {
       "id": "fvRkGglLe-U",
       "status": "available",
       "title": "Wayne Shorter - Speak No Evil",
@@ -7334,16 +7749,6 @@
       "availability": "public"
     },
     {
-      "id": "g6yos4KRFWk",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] g6yos4KRFWk: This video is not available\n"
-    },
-    {
-      "id": "g7LlP2g2x64",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] g7LlP2g2x64: This video is not available\n"
-    },
-    {
       "id": "gCemVZZsNfs",
       "status": "available",
       "title": "Trio (Alternate Take)",
@@ -7365,6 +7770,14 @@
       "title": "Charlie Parker- How Deep is the Ocean?.m4v",
       "duration": 209,
       "channel": "Zack Sierzega",
+      "availability": "public"
+    },
+    {
+      "id": "gOlpcJhNyDI",
+      "status": "available",
+      "title": "Duke Ellington - C Jam Blues     (1942)",
+      "duration": 185,
+      "channel": "RCO64",
       "availability": "public"
     },
     {
@@ -7392,9 +7805,20 @@
       "availability": "public"
     },
     {
-      "id": "gdlDTRHUqow",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] gdlDTRHUqow: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
+      "id": "g_TG1_oP9e8",
+      "status": "available",
+      "title": "Fats Waller Two Sleepy People",
+      "duration": 188,
+      "channel": "pater12",
+      "availability": "public"
+    },
+    {
+      "id": "gaWSqExgQH4",
+      "status": "available",
+      "title": "Jordu",
+      "duration": 295,
+      "channel": "Duke Jordan - Topic",
+      "availability": "public"
     },
     {
       "id": "gdry6um1uqk",
@@ -7453,6 +7877,14 @@
       "availability": "public"
     },
     {
+      "id": "gocGlRuW1bw",
+      "status": "available",
+      "title": "John Coltrane - Moment's Notice",
+      "duration": 551,
+      "channel": "jazzhole13",
+      "availability": "public"
+    },
+    {
       "id": "gvMm2VfDytc",
       "status": "available",
       "title": "Keith Jarrett,Garry Peacock,Jack Dejohnette - Riot",
@@ -7466,6 +7898,14 @@
       "title": "Get Happy",
       "duration": 312,
       "channel": "Tommy Flanagan - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "gwaFDFP7m_E",
+      "status": "available",
+      "title": "Grant Green - Idle Moments",
+      "duration": 896,
+      "channel": "JazzTuna",
       "availability": "public"
     },
     {
@@ -7509,6 +7949,14 @@
       "availability": "public"
     },
     {
+      "id": "hAPCH-JsMV0",
+      "status": "available",
+      "title": "Duke Ellington - Black And Tan Fantasy [1927]",
+      "duration": 191,
+      "channel": "Classic Mood Experience",
+      "availability": "public"
+    },
+    {
       "id": "hC4NFoAcTmg",
       "status": "available",
       "title": "Benny Goodman - Nobody's Sweetheart (1936)",
@@ -7541,6 +7989,14 @@
       "availability": "public"
     },
     {
+      "id": "hLUyVyM626A",
+      "status": "available",
+      "title": "Dizzy Gillespie - Con Alma (Verve Records 1954)",
+      "duration": 304,
+      "channel": "RoundMidnightTV",
+      "availability": "public"
+    },
+    {
       "id": "hM7dxysr9wE",
       "status": "available",
       "title": "I'll Take Romance / My Funny Valentine (Live At The Blackhawk, San Francisco/1961)",
@@ -7549,9 +8005,12 @@
       "availability": "public"
     },
     {
-      "id": "hVAHwRWcbrU",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] hVAHwRWcbrU: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
+      "id": "hUXv0ezazXg",
+      "status": "available",
+      "title": "Al Bowlly Ray Noble - Love Is The Sweetest Thing 1932",
+      "duration": 203,
+      "channel": "warholsoup100",
+      "availability": "public"
     },
     {
       "id": "hVyQgdtNiSE",
@@ -7560,11 +8019,6 @@
       "duration": 3828,
       "channel": "mistermister668",
       "availability": "public"
-    },
-    {
-      "id": "h_Xu8X4CbjE",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] h_Xu8X4CbjE: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "hdT3UFzgcLk",
@@ -7599,14 +8053,6 @@
       "availability": "public"
     },
     {
-      "id": "hnzhsQwtYAc",
-      "status": "available",
-      "title": "The Opener",
-      "duration": 369,
-      "channel": "Bill Evans",
-      "availability": "public"
-    },
-    {
       "id": "hwmRQ0PBtXU",
       "status": "available",
       "title": "Herbie Hancock - Maiden Voyage",
@@ -7623,11 +8069,6 @@
       "availability": "public"
     },
     {
-      "id": "hz3ls1g88E0",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] hz3ls1g88E0: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "i03aORTITGs",
       "status": "available",
       "title": "Star Eyes",
@@ -7642,11 +8083,6 @@
       "duration": 311,
       "channel": "Oscar Peterson (The Estate of Oscar Peterson)",
       "availability": "public"
-    },
-    {
-      "id": "i5qeyblYvX0",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] i5qeyblYvX0: This video is not available\n"
     },
     {
       "id": "i6qvZxP0_X0",
@@ -7705,16 +8141,6 @@
       "availability": "public"
     },
     {
-      "id": "iUggDPg_Dpg",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] iUggDPg_Dpg: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
-      "id": "id3QU5nJXQg",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] id3QU5nJXQg: This video is unavailable\n"
-    },
-    {
       "id": "iivFg_6IKkk",
       "status": "available",
       "title": "Lester Young - Dickie's Dream (1939)",
@@ -7728,6 +8154,14 @@
       "title": "Ornette Coleman - Bird Food",
       "duration": 331,
       "channel": "jazzhole13",
+      "availability": "public"
+    },
+    {
+      "id": "ir2eBab1KDE",
+      "status": "available",
+      "title": "Billie Holiday - You've changed",
+      "duration": 197,
+      "channel": "Okmusix",
       "availability": "public"
     },
     {
@@ -7745,11 +8179,6 @@
       "duration": 155,
       "channel": "Okmusix",
       "availability": "public"
-    },
-    {
-      "id": "iz66a9K9K2A",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] iz66a9K9K2A: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "j0sMN0kBs9s",
@@ -7848,6 +8277,14 @@
       "availability": "public"
     },
     {
+      "id": "jP5g2sWOIEE",
+      "status": "available",
+      "title": "Undecided (1939)",
+      "duration": 138,
+      "channel": "Sheet Music Singer",
+      "availability": "public"
+    },
+    {
       "id": "jRNSxeg9imQ",
       "status": "available",
       "title": "How High The Moon - Tommy Flanagan",
@@ -7861,6 +8298,14 @@
       "title": "Fats Navarro - Good Bait (1948)",
       "duration": 356,
       "channel": "Overjazz",
+      "availability": "public"
+    },
+    {
+      "id": "jW_hyljqTzI",
+      "status": "available",
+      "title": "Let's Get Away From It All (Remastered)",
+      "duration": 131,
+      "channel": "Frank Sinatra",
       "availability": "public"
     },
     {
@@ -7880,9 +8325,12 @@
       "availability": "public"
     },
     {
-      "id": "jbHVCa6Bzlk",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] jbHVCa6Bzlk: This video is unavailable\n"
+      "id": "jaq9Gx9GT5E",
+      "status": "available",
+      "title": "Ella Fitzgerald - Mood Indigo (Verve Records 1957)",
+      "duration": 211,
+      "channel": "RoundMidnightTV",
+      "availability": "public"
     },
     {
       "id": "jidyEWcPnx0",
@@ -7981,11 +8429,6 @@
       "availability": "public"
     },
     {
-      "id": "k9cuBn58FNA",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] k9cuBn58FNA: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "kAMx45ibPRc",
       "status": "available",
       "title": "California Here I Come (Version 2 / Live At The Village Vanguard / 1967)",
@@ -8042,6 +8485,14 @@
       "availability": "public"
     },
     {
+      "id": "kSydcGm0S2g",
+      "status": "available",
+      "title": "Jimmy Van Heusen (composed by) - Polka Dots and Moonbeams",
+      "duration": 154,
+      "channel": "pastels555",
+      "availability": "public"
+    },
+    {
       "id": "kU1tYTiUTdE",
       "status": "available",
       "title": "Let's (Live)",
@@ -8056,16 +8507,6 @@
       "duration": 276,
       "channel": "Bill Evans",
       "availability": "public"
-    },
-    {
-      "id": "kWbj1qJmuG0",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] kWbj1qJmuG0: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
-      "id": "kbVaw2So5sE",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] kbVaw2So5sE: This video is not available\n"
     },
     {
       "id": "kgjBgopOI-c",
@@ -8084,9 +8525,12 @@
       "availability": "public"
     },
     {
-      "id": "koK3W26UbDc",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] koK3W26UbDc: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
+      "id": "kl0DehwApzE",
+      "status": "available",
+      "title": "Etta James - A Sunday Kind Of Love",
+      "duration": 201,
+      "channel": "koollatter",
+      "availability": "public"
     },
     {
       "id": "kpoa_1VOuvM",
@@ -8105,17 +8549,20 @@
       "availability": "public"
     },
     {
+      "id": "kxTyV_cBz7o",
+      "status": "available",
+      "title": "Bessie Smith - Nobody Knows You When You're Down and Out (Official Audio)",
+      "duration": 177,
+      "channel": "BessieSmithVEVO",
+      "availability": "public"
+    },
+    {
       "id": "kxdvPpHrp_0",
       "status": "available",
       "title": "In A Sentimental Mood",
       "duration": 258,
       "channel": "Bill Evans",
       "availability": "public"
-    },
-    {
-      "id": "kzm2P_GfCGE",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] kzm2P_GfCGE: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "l17rvMn9t-I",
@@ -8134,22 +8581,12 @@
       "availability": "public"
     },
     {
-      "id": "lIR7rX9ka4g",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] lIR7rX9ka4g: This video is unavailable\n"
-    },
-    {
       "id": "lIfuRZYfuas",
       "status": "available",
       "title": "Everything I Love",
       "duration": 274,
       "channel": "Keith Jarrett",
       "availability": "public"
-    },
-    {
-      "id": "lIwjLK-tyC4",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] lIwjLK-tyC4: This video is not available\n"
     },
     {
       "id": "lJ7QTRzV9RM",
@@ -8184,6 +8621,14 @@
       "availability": "public"
     },
     {
+      "id": "lWDn8pF1EPI",
+      "status": "available",
+      "title": "You Go To My Head   (by J. Fred Coots & Haven Gillespie)",
+      "duration": 292,
+      "channel": "Marcel Rock",
+      "availability": "public"
+    },
+    {
       "id": "lWLpU7swMAQ",
       "status": "available",
       "title": "Little Rootie Tootie by Thelonious Monk on 'Thelonious Monk Trio'",
@@ -8197,6 +8642,14 @@
       "title": "Goin' Way Blues",
       "duration": 389,
       "channel": "McCoy Tyner Trio - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "lXYKGL6MgKM",
+      "status": "available",
+      "title": "Let's Do It (Let's Fall In Love) by Ella Fitzgerald",
+      "duration": 220,
+      "channel": "mostofthetime1",
       "availability": "public"
     },
     {
@@ -8214,6 +8667,11 @@
       "duration": 501,
       "channel": "Selim Tezcan",
       "availability": "public"
+    },
+    {
+      "id": "lbBSUVDWzBs",
+      "status": "unavailable",
+      "error": "ERROR: [youtube] lbBSUVDWzBs: This video is not available\n"
     },
     {
       "id": "lh2xN6IwTSY",
@@ -8238,16 +8696,6 @@
       "duration": 404,
       "channel": "Oscar Peterson (The Estate of Oscar Peterson)",
       "availability": "public"
-    },
-    {
-      "id": "lrgVoKGAVb4",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] lrgVoKGAVb4: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
-      "id": "lszTQkV2RrM",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] lszTQkV2RrM: This video is not available\n"
     },
     {
       "id": "ltS_mXar4dQ",
@@ -8287,6 +8735,14 @@
       "title": "Chet Baker - How High The Moon",
       "duration": 215,
       "channel": "Federico Manciocchi",
+      "availability": "public"
+    },
+    {
+      "id": "m121tmJzcAc",
+      "status": "available",
+      "title": "Frank Sinatra - One For My Baby (and One More For The Road)",
+      "duration": 283,
+      "channel": "Jan Hammer",
       "availability": "public"
     },
     {
@@ -8386,6 +8842,14 @@
       "availability": "public"
     },
     {
+      "id": "mjKkdRwbAEs",
+      "status": "available",
+      "title": "Peggy Lee & Bing Crosby - Slow boat to China",
+      "duration": 129,
+      "channel": "TheJazzStreet",
+      "availability": "public"
+    },
+    {
       "id": "mn2la48lSPo",
       "status": "available",
       "title": "John Hicks - Bookie Please",
@@ -8450,14 +8914,12 @@
       "availability": "public"
     },
     {
-      "id": "nBql_XOHLdg",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] nBql_XOHLdg: This video is not available\n"
-    },
-    {
-      "id": "nDSsnMtWIt4",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] nDSsnMtWIt4: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
+      "id": "n9XGbfu1tlE",
+      "status": "available",
+      "title": "Nuages",
+      "duration": 210,
+      "channel": "Release - Topic",
+      "availability": "public"
     },
     {
       "id": "nDVRKmfA26E",
@@ -8476,14 +8938,12 @@
       "availability": "public"
     },
     {
-      "id": "nKuQ6gwbPqk",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] nKuQ6gwbPqk: This video is unavailable\n"
-    },
-    {
-      "id": "nOHzgT8KEGg",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] nOHzgT8KEGg: This video is not available\n"
+      "id": "nLNDVvSDhaI",
+      "status": "available",
+      "title": "In the Wee Small Hours of the Morning",
+      "duration": 183,
+      "channel": "Frank Sinatra",
+      "availability": "public"
     },
     {
       "id": "nQ6UmX9IS9c",
@@ -8518,9 +8978,12 @@
       "availability": "public"
     },
     {
-      "id": "nWrYjUF4Q7o",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] nWrYjUF4Q7o: This video is not available\n"
+      "id": "nW8i_UfqYNw",
+      "status": "available",
+      "title": "Dizzy Gillespie - Birks' Works (1957)",
+      "duration": 297,
+      "channel": "Eccentricon",
+      "availability": "public"
     },
     {
       "id": "nY9eYIJFOr0",
@@ -8571,11 +9034,35 @@
       "availability": "public"
     },
     {
+      "id": "nq8qZAlMS-k",
+      "status": "available",
+      "title": "Happiness Is A Thing Called Joe",
+      "duration": 211,
+      "channel": "Ella Fitzgerald",
+      "availability": "public"
+    },
+    {
+      "id": "nqn4nyZz0to",
+      "status": "available",
+      "title": "Li'l Darlin' (1994 Remaster)",
+      "duration": 291,
+      "channel": "Count Basie",
+      "availability": "public"
+    },
+    {
       "id": "nwyeF-JcCV0",
       "status": "available",
       "title": "Bill Evans Trio - Live in Buenos Aires Vol 1 (1973)",
       "duration": 3578,
       "channel": "Lihuel Sankari",
+      "availability": "public"
+    },
+    {
+      "id": "nz9VaMKqUGI",
+      "status": "available",
+      "title": "Falling In Love With Love",
+      "duration": 111,
+      "channel": "Frank Sinatra",
       "availability": "public"
     },
     {
@@ -8619,22 +9106,12 @@
       "availability": "public"
     },
     {
-      "id": "oCVZYtNZ5ss",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] oCVZYtNZ5ss: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "oG8CNh11G10",
       "status": "available",
       "title": "Shuffle Boil",
       "duration": 414,
       "channel": "Kenny Barron - Topic",
       "availability": "public"
-    },
-    {
-      "id": "oR9sVI3tLX4",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] oR9sVI3tLX4: This video is not available\n"
     },
     {
       "id": "oS5xcS8sTsU",
@@ -8685,6 +9162,14 @@
       "availability": "public"
     },
     {
+      "id": "oi4hPIQ8WGs",
+      "status": "available",
+      "title": "The Very Thought Of You - Ray Noble",
+      "duration": 214,
+      "channel": "78Upm",
+      "availability": "public"
+    },
+    {
       "id": "oirtiKHEfUM",
       "status": "available",
       "title": "My Blue Heaven - Coleman Hawkins",
@@ -8722,6 +9207,14 @@
       "title": "Tea for Two",
       "duration": 232,
       "channel": "Thelonious Monk",
+      "availability": "public"
+    },
+    {
+      "id": "oslMFOeFoLI",
+      "status": "available",
+      "title": "Groovin High - Charlie Parker, Dizzy Gillespie",
+      "duration": 314,
+      "channel": "michalskij",
       "availability": "public"
     },
     {
@@ -8829,11 +9322,6 @@
       "availability": "public"
     },
     {
-      "id": "pHWJGYQYJJE",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] pHWJGYQYJJE: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "pHvGTKerCxY",
       "status": "available",
       "title": "Turn out the Stars",
@@ -8890,6 +9378,14 @@
       "availability": "public"
     },
     {
+      "id": "phThdfDgALU",
+      "status": "available",
+      "title": "Violets For Your Furs",
+      "duration": 185,
+      "channel": "Frank Sinatra",
+      "availability": "public"
+    },
+    {
       "id": "pibOFUh1b-4",
       "status": "available",
       "title": "John Hicks - Lover",
@@ -8914,6 +9410,14 @@
       "availability": "public"
     },
     {
+      "id": "prpK6QJQuF4",
+      "status": "available",
+      "title": "Woody`n You",
+      "duration": 301,
+      "channel": "Miles Davis",
+      "availability": "public"
+    },
+    {
       "id": "pz2kz1pgzSI",
       "status": "available",
       "title": "Ornette Coleman - Congeniality",
@@ -8927,6 +9431,14 @@
       "title": "Count Basie-Dickie's Dream",
       "duration": 189,
       "channel": "Milton Page",
+      "availability": "public"
+    },
+    {
+      "id": "q-d32veDFOw",
+      "status": "available",
+      "title": "Well You Needn't by Thelonious Monk from 'Monk's Music'",
+      "duration": 684,
+      "channel": "Thelonious Monk",
       "availability": "public"
     },
     {
@@ -8962,9 +9474,12 @@
       "availability": "public"
     },
     {
-      "id": "q8k3JOSO62Q",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] q8k3JOSO62Q: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
+      "id": "qDQpZT3GhDg",
+      "status": "available",
+      "title": "Duke Ellington - It don't mean a thing (1943)",
+      "duration": 165,
+      "channel": "bretodeau",
+      "availability": "public"
     },
     {
       "id": "qEUIz64pnu8",
@@ -8981,11 +9496,6 @@
       "duration": 515,
       "channel": "Mike PianoPlay",
       "availability": "public"
-    },
-    {
-      "id": "qHK09uMsXt4",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] qHK09uMsXt4: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "qJi03NqXfk8",
@@ -9041,6 +9551,14 @@
       "title": "My Favorite Things - John Coltrane [FULL VERSION] HQ",
       "duration": 827,
       "channel": "Gnv123",
+      "availability": "public"
+    },
+    {
+      "id": "qWs6-R80LBE",
+      "status": "available",
+      "title": "Change Partners",
+      "duration": 163,
+      "channel": "Tom Jobim Oficial",
       "availability": "public"
     },
     {
@@ -9100,9 +9618,28 @@
       "availability": "public"
     },
     {
-      "id": "qnyHnl1MQIo",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] qnyHnl1MQIo: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
+      "id": "qnLcZI9lZ34",
+      "status": "available",
+      "title": "If i should lose you (Ralph Rainger)",
+      "duration": 181,
+      "channel": "Bruno Elisabetsky",
+      "availability": "public"
+    },
+    {
+      "id": "qpAFCPhAhmg",
+      "status": "available",
+      "title": "Don't Get Around Much Anymore (Digital Remastered 1992)",
+      "duration": 192,
+      "channel": "Nat King Cole",
+      "availability": "public"
+    },
+    {
+      "id": "qsc4bITAJYc",
+      "status": "available",
+      "title": "Let's Fall In Love",
+      "duration": 246,
+      "channel": "Ella Fitzgerald",
+      "availability": "public"
     },
     {
       "id": "quhwFRooXKM",
@@ -9110,6 +9647,14 @@
       "title": "Love Walked In",
       "duration": 322,
       "channel": "Ray Brown - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "qv_KozVGgM0",
+      "status": "available",
+      "title": "1931 Lou Gold - When It\u2019s Sleepy Time Down South (Pete Cantor, vocal)",
+      "duration": 190,
+      "channel": "The78Prof",
       "availability": "public"
     },
     {
@@ -9126,6 +9671,14 @@
       "title": "Kenny Barron Trio -- Live (Full Album)",
       "duration": 3316,
       "channel": "Bernie\u2019s Bootlegs",
+      "availability": "public"
+    },
+    {
+      "id": "r3Swys_dZbo",
+      "status": "available",
+      "title": "I Let A Song Go Out Of My Heart",
+      "duration": 252,
+      "channel": "Ella Fitzgerald",
       "availability": "public"
     },
     {
@@ -9185,6 +9738,14 @@
       "availability": "public"
     },
     {
+      "id": "rN0ww1OzEoY",
+      "status": "available",
+      "title": "Ella Fitzgerald-Air Mail Special",
+      "duration": 257,
+      "channel": "Kenobis Babe",
+      "availability": "public"
+    },
+    {
       "id": "rOCnWBGIaPc",
       "status": "available",
       "title": "Cherokee",
@@ -9207,11 +9768,6 @@
       "duration": 303,
       "channel": "Oscar Peterson (The Estate of Oscar Peterson)",
       "availability": "public"
-    },
-    {
-      "id": "rU5x-8uRnC8",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] rU5x-8uRnC8: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "rW895koAlPM",
@@ -9244,16 +9800,6 @@
       "duration": 365,
       "channel": "Bill Evans",
       "availability": "public"
-    },
-    {
-      "id": "rnYGKfzdv4Y",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] rnYGKfzdv4Y: This video is not available\n"
-    },
-    {
-      "id": "ro6cmmqVoso",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] ro6cmmqVoso: This video is not available\n"
     },
     {
       "id": "ro6vUQbb7fc",
@@ -9344,16 +9890,6 @@
       "availability": "public"
     },
     {
-      "id": "sIkDULsYyWM",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] sIkDULsYyWM: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
-      "id": "sIoquPMcG_E",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] sIoquPMcG_E: It was blocked due to the claimed content by SME.\n"
-    },
-    {
       "id": "sIyQ3sgWctM",
       "status": "available",
       "title": "Chet Baker & Paul Desmond - You'd Be So Nice To Come Home To",
@@ -9375,6 +9911,14 @@
       "title": "Step Tempest",
       "duration": 313,
       "channel": "Herbie Nichols - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "sNWsr6N72yQ",
+      "status": "available",
+      "title": "Carmen McRae - Take Five  1961",
+      "duration": 137,
+      "channel": "JazzBreakTV",
       "availability": "public"
     },
     {
@@ -9426,11 +9970,6 @@
       "availability": "public"
     },
     {
-      "id": "sZlsaTHDSzE",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] sZlsaTHDSzE: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "s_DddmHjMUI",
       "status": "available",
       "title": "Lush Life",
@@ -9444,6 +9983,14 @@
       "title": "Blue Chopsticks",
       "duration": 265,
       "channel": "Herbie Nichols - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "smLzted93SM",
+      "status": "available",
+      "title": "Bernie's Tune",
+      "duration": 173,
+      "channel": "Gerry Mulligan - Topic",
       "availability": "public"
     },
     {
@@ -9468,6 +10015,14 @@
       "title": "Smooth As the Wind\u3000Tommy Flanagan",
       "duration": 353,
       "channel": "hotshiawase2",
+      "availability": "public"
+    },
+    {
+      "id": "suQz1qcjSi4",
+      "status": "available",
+      "title": "Satin Doll - Ella Fitzgerald",
+      "duration": 210,
+      "channel": "Michael C.",
       "availability": "public"
     },
     {
@@ -9671,11 +10226,6 @@
       "availability": "public"
     },
     {
-      "id": "uDo3ofemTCo",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] uDo3ofemTCo: This video is not available\n"
-    },
-    {
       "id": "uEh4rBU9qU0",
       "status": "available",
       "title": "Dancing On The Ceiling",
@@ -9764,22 +10314,20 @@
       "availability": "public"
     },
     {
+      "id": "uxw3A5N7YZs",
+      "status": "available",
+      "title": "I Don't Know Why (I Just Do)",
+      "duration": 175,
+      "channel": "Dean Martin",
+      "availability": "public"
+    },
+    {
       "id": "uy_y5NaCI_A",
       "status": "available",
       "title": "Straight No Chaser",
       "duration": 372,
       "channel": "Kenny Barron - Topic",
       "availability": "public"
-    },
-    {
-      "id": "v-kS-O3_67M",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] v-kS-O3_67M: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
-      "id": "v0FRCSSSkR8",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] v0FRCSSSkR8: This video is not available\n"
     },
     {
       "id": "v1KADzXHtco",
@@ -9790,27 +10338,12 @@
       "availability": "public"
     },
     {
-      "id": "v1RpZiAyFFo",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] v1RpZiAyFFo: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
-      "id": "v4avw0pUGoU",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] v4avw0pUGoU: This video is not available\n"
-    },
-    {
       "id": "v4cUIEMaBU0",
       "status": "available",
       "title": "Vibration Blues",
       "duration": 523,
       "channel": "McCoy Tyner Trio - Topic",
       "availability": "public"
-    },
-    {
-      "id": "v4vSvY1cEIo",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] v4vSvY1cEIo: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "v9mV_1WSNTw",
@@ -9917,16 +10450,19 @@
       "availability": "public"
     },
     {
-      "id": "vsH_qtx7IXw",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] vsH_qtx7IXw: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
       "id": "vzrG5kAra48",
       "status": "available",
       "title": "Johnny Come Lately Joe Henderson",
       "duration": 388,
       "channel": "Hillel Salem",
+      "availability": "public"
+    },
+    {
+      "id": "w-Fsrr5xHfw",
+      "status": "available",
+      "title": "Frank Sinatra & Tom Jobim - If you never come to me",
+      "duration": 131,
+      "channel": "JvdH",
       "availability": "public"
     },
     {
@@ -9978,6 +10514,14 @@
       "availability": "public"
     },
     {
+      "id": "wOo7rEBoEZo",
+      "status": "available",
+      "title": "Peel Me a Grape (Dave Frishberg)",
+      "duration": 349,
+      "channel": "arrangerjwo",
+      "availability": "public"
+    },
+    {
       "id": "wUAkWhr_8EM",
       "status": "available",
       "title": "Miles Davis - Eighty One",
@@ -9999,6 +10543,14 @@
       "title": "Eric Dolphy - 245",
       "duration": 412,
       "channel": "Jazz Music Social Club",
+      "availability": "public"
+    },
+    {
+      "id": "wbVn0lFUNk0",
+      "status": "available",
+      "title": "Detour Ahead // DR Big Band with Sinne Eeg (Live)",
+      "duration": 395,
+      "channel": "DR Koncerthuset",
       "availability": "public"
     },
     {
@@ -10040,11 +10592,6 @@
       "duration": 387,
       "channel": "Bill Evans",
       "availability": "public"
-    },
-    {
-      "id": "wpB6sCt_AVk",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] wpB6sCt_AVk: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
     },
     {
       "id": "wqyORiWUu2U",
@@ -10111,11 +10658,35 @@
       "availability": "public"
     },
     {
+      "id": "xD7FJzFvD2o",
+      "status": "available",
+      "title": "What A Little Moonlight Can Do (Remastered)",
+      "duration": 148,
+      "channel": "Nancy Wilson - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "xDQ-Erg3KlQ",
+      "status": "available",
+      "title": "Ella Fitzgerald - Stella by Starlight (Verve Records 1961)",
+      "duration": 204,
+      "channel": "RoundMidnightTV",
+      "availability": "public"
+    },
+    {
       "id": "xDf9orIFpaI",
       "status": "available",
       "title": "Gone With The Wind (Version 3 / Live At The Village Vanguard / 1967)",
       "duration": 354,
       "channel": "Bill Evans",
+      "availability": "public"
+    },
+    {
+      "id": "xDxGqmD9_9g",
+      "status": "available",
+      "title": "Dream A Little Dream Of Me, Gus Kahn, Wilbur Schwandt & Fabian Andre",
+      "duration": 194,
+      "channel": "The Voices of NM Productions, Inc.",
       "availability": "public"
     },
     {
@@ -10175,9 +10746,20 @@
       "availability": "public"
     },
     {
-      "id": "xpFuOpDLmrM",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] xpFuOpDLmrM: This video is not available\n"
+      "id": "xkspDkGPSPg",
+      "status": "available",
+      "title": "Ella Fitzgerald ft Andr\u00e9 Pr\u00e9vin & Orchestra - Thanks For The Memory (Decca Records 1955)",
+      "duration": 150,
+      "channel": "RoundMidnightTV",
+      "availability": "public"
+    },
+    {
+      "id": "xoxcfSGkVWU",
+      "status": "available",
+      "title": "Chet Baker - Let's Get Lost",
+      "duration": 226,
+      "channel": "Jazz Everyday!",
+      "availability": "public"
     },
     {
       "id": "xpo50ZBkiwU",
@@ -10220,6 +10802,14 @@
       "availability": "public"
     },
     {
+      "id": "y14cPfo7SHE",
+      "status": "available",
+      "title": "Donna Lee",
+      "duration": 155,
+      "channel": "Charlie Parker",
+      "availability": "public"
+    },
+    {
       "id": "y2DAVSnAUdo",
       "status": "available",
       "title": "Monk In Harlem",
@@ -10236,9 +10826,12 @@
       "availability": "public"
     },
     {
-      "id": "y3SRCGtN-D8",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] y3SRCGtN-D8: This video is not available\n"
+      "id": "y452LWOqWFw",
+      "status": "available",
+      "title": "Frank Sinatra - Be Careful, It's My Heart",
+      "duration": 123,
+      "channel": "Sinatra 80",
+      "availability": "public"
     },
     {
       "id": "y5BPscnWwMY",
@@ -10417,16 +11010,6 @@
       "availability": "public"
     },
     {
-      "id": "zA10ODRoP0w",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] zA10ODRoP0w: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
-    },
-    {
-      "id": "zBtMctb-9OM",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] zBtMctb-9OM: This video is not available\n"
-    },
-    {
       "id": "zN56pzE34hU",
       "status": "available",
       "title": "Easy Does It",
@@ -10475,14 +11058,20 @@
       "availability": "public"
     },
     {
-      "id": "zgsj-aLphlk",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] zgsj-aLphlk: This video is not available\n"
+      "id": "zf17clzWVFY",
+      "status": "available",
+      "title": "I Can't Give You Anything But Love",
+      "duration": 160,
+      "channel": "Dean Martin",
+      "availability": "public"
     },
     {
-      "id": "zl5lplYDkao",
-      "status": "unavailable",
-      "error": "ERROR: [youtube] zl5lplYDkao: This video is no longer available because the YouTube account associated with this video has been terminated.\n"
+      "id": "zifi9LBdKUA",
+      "status": "available",
+      "title": "The Second Time Around (Album Version)",
+      "duration": 184,
+      "channel": "Frank Sinatra",
+      "availability": "public"
     },
     {
       "id": "zmGu2gm01Bs",
@@ -10498,6 +11087,14 @@
       "title": "Mr. Day (Live At Village Vanguard /1997)",
       "duration": 441,
       "channel": "McCoy Tyner Trio - Topic",
+      "availability": "public"
+    },
+    {
+      "id": "zsgiDNuur50",
+      "status": "available",
+      "title": "Duke Ellington - Just Squeeze Me (But Don't Tease Me)",
+      "duration": 201,
+      "channel": "PerryCoxPF93",
       "availability": "public"
     },
     {
@@ -10519,8 +11116,8 @@
   ],
   "beyond_duration": [],
   "status_counts": {
-    "available": 1232,
-    "unavailable": 132,
+    "available": 1386,
+    "unavailable": 5,
     "unknown": 0
   }
 }

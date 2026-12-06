@@ -26,11 +26,11 @@
   <link rel="preload" as="image" href="assets/jazz-desk-base.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css?v=release-11">
   <link rel="stylesheet" href="desk.css?v=release-10">
-  <link rel="stylesheet" href="crate.css?v=release-13">
+  <link rel="stylesheet" href="crate.css?v=release-15">
   <link rel="stylesheet" href="echoes.css?v=release-14">
   <link rel="stylesheet" href="listen/listen.css?v=9">
-  <script src="catalog.js?v=release-8" defer></script>
-  <script src="app.js?v=release-29" defer></script>
+  <script src="catalog.js?v=release-10" defer></script>
+  <script src="app.js?v=release-33" defer></script>
   <script type="module" src="listen/listen.js?v=8"></script>
 </head>
 <body>
@@ -74,7 +74,7 @@
         <div class="desk-actions" inert>
           <button id="close-deck" type="button" aria-label="Close the lid and return home"><span aria-hidden="true">↙</span> Close the lid</button>
           <a href="#explore">Explore passages <span aria-hidden="true">↓</span></a>
-          <button id="open-listen" class="listen-entry" type="button" aria-haspopup="dialog">Listen &amp; Find <span aria-hidden="true">↗</span></button>
+          <button id="open-listen" class="listen-entry" type="button" aria-haspopup="dialog">Listen &amp; Find</button>
         </div>
         <p id="desk-status" class="sr-only" role="status"></p>
       </section>
@@ -82,13 +82,13 @@
       <section class="workspace" id="explore" aria-label="Motif explorer">
         <div class="results-area" data-view="crate">
           <div class="results-top">
-            <div><p class="small-caps">Found in the archive</p><h2><span id="result-count">—</span> <em>passages</em></h2></div>
+            <div><p class="small-caps" id="result-context">Melody comparisons · full archive</p><h2><span id="result-count">—</span> <em>passages</em></h2></div>
             <div class="result-tools"><div class="view-toggle" role="group" aria-label="Result view">
               <button type="button" data-view-btn="crate" aria-pressed="true" aria-label="Crate: browse passage pairs" title="Crate · passage pairs"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h21v21M4 7h21v21H4z"/><circle cx="14.5" cy="17.5" r="6"/><circle cx="14.5" cy="17.5" r="1.2"/></svg></button>
               <button type="button" data-view-btn="echoes" aria-pressed="false" aria-label="Echoes: explore musicians and connections" title="Echoes · musician connections"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="16" r="2.5"/><circle cx="26" cy="8" r="2.5"/><circle cx="26" cy="24" r="2.5"/><path d="M9 15C15 15 17 9 23 8M9 17c6 0 8 6 14 7M13 13c3 3 3 5 0 7"/></svg></button>
             </div></div>
           </div>
-          <div class="crate"><div class="shelf-tools"><button type="button" id="open-shelf" class="shelf-toggle" aria-label="Filter passage pairs" title="Filter passage pairs" aria-expanded="false" aria-controls="crate-options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M6 12h12M9 19h6"/><circle cx="8" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button><button type="button" id="open-sort" class="shelf-toggle" aria-label="Sort passage pairs" title="Sort passage pairs" aria-expanded="false" aria-controls="sort-options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h14M3 11h10M3 16h6M18 10v10m0 0-3-3m3 3 3-3"/></svg></button><div id="crate-options" class="crate-options" hidden><div class="crate-options-head"><strong>Filter pairs</strong><button type="button" id="clear-crate-filters" class="clear-filters" hidden>Clear</button></div><div class="shelf-kinds" role="group" aria-label="Filter by"><button type="button" data-facet-kind="decade">Decade</button><button type="button" data-facet-kind="instrument">Instrument</button><button type="button" data-facet-kind="performer">Musician</button></div><input id="facet-search" type="search" placeholder="Search musicians" aria-label="Search musicians" autocomplete="off" hidden><div id="shelf-chips" class="shelf-chips"></div><div class="crate-result-settings"><div class="result-setting"><div class="range-label"><label for="min_notes">Paired notes</label><output id="min_notes_value" for="min_notes">8+</output></div><input id="min_notes" name="min_notes" type="range" min="8" max="24" value="8"></div></div></div><div id="sort-options" class="sort-options" hidden><div class="crate-options-head"><p>Sort pairs</p><button type="button" id="clear-sort" class="clear-filters" hidden>Reset</button></div><button type="button" data-sort="evidence" aria-pressed="true"><span>Best matches</span><small>Length and likeness together</small></button><button type="button" data-sort="length" aria-pressed="false"><span>Longest passages</span><small>Most paired notes first</small></button><button type="button" data-sort="similarity" aria-pressed="false"><span>Most similar</span><small>Closest pitch and rhythm first</small></button></div></div>
+          <div class="crate"><div class="shelf-tools"><button type="button" id="open-shelf" class="shelf-toggle" aria-label="Filter passage pairs" title="Filter passage pairs" aria-expanded="false" aria-controls="crate-options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M6 12h12M9 19h6"/><circle cx="8" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button><button type="button" id="open-sort" class="shelf-toggle" aria-label="Sort passage pairs" title="Sort passage pairs" aria-expanded="false" aria-controls="sort-options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h14M3 11h10M3 16h6M18 10v10m0 0-3-3m3 3 3-3"/></svg></button><div id="crate-options" class="crate-options" hidden><div class="crate-options-head"><strong>Filter pairs</strong><button type="button" id="clear-crate-filters" class="clear-filters" hidden>Clear</button></div><div class="shelf-kinds" role="group" aria-label="Filter by"><button type="button" data-facet-kind="decade">Decade</button><button type="button" data-facet-kind="instrument">Instrument</button><button type="button" data-facet-kind="performer">Musician</button><button type="button" data-facet-kind="collection">Melody</button></div><input id="facet-search" type="search" placeholder="Search musicians" aria-label="Search musicians" autocomplete="off" hidden><div id="shelf-chips" class="shelf-chips"></div><div class="crate-result-settings"><div class="result-setting"><div class="range-label"><label for="min_notes">Paired notes</label><output id="min_notes_value" for="min_notes">8+</output></div><input id="min_notes" name="min_notes" type="range" min="8" max="24" value="8"></div></div></div><div id="sort-options" class="sort-options" hidden><div class="crate-options-head"><p>Sort pairs</p><button type="button" id="clear-sort" class="clear-filters" hidden>Reset</button></div><button type="button" data-sort="evidence" aria-pressed="true"><span>Best matches</span><small>Length and likeness together</small></button><button type="button" data-sort="length" aria-pressed="false"><span>Longest passages</span><small>Most paired notes first</small></button><button type="button" data-sort="similarity" aria-pressed="false"><span>Most similar</span><small>Closest pitch and rhythm first</small></button></div></div>
           <div id="crate-state" class="crate-state" hidden></div><div id="crate-strip" class="crate-strip" role="list"></div></div>
           <div id="stage" class="stage" aria-live="polite"></div>
           <div id="echoes" class="echoes">

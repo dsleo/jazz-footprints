@@ -17,6 +17,16 @@ the Jazz Trio Database (Cheston et al.,
 <https://github.com/HuwCheston/Jazz-Trio-Database>), whose annotations are
 released under the MIT licence. Piano MIDI is reduced to its top note per onset.
 
+**Jazz standards melodies.** The optional Wikifonia-labeled lead-sheet subset
+was imported from WikiMT-X (<https://huggingface.co/datasets/sander-wood/wikimt-x>),
+which identifies its licence as Creative Commons Attribution-NonCommercial 4.0
+International (CC BY-NC 4.0). This source and its derived melody data are
+separate from the ODbL WJazzD-derived catalog above; the ODbL notice does not
+grant commercial-use rights to the WikiMT-X material. Preserve the source
+attribution and review the dataset licence before redistributing or using this
+subset. The Wikifonia archive was unavailable for this run, so these entries
+come from the WikiMT-X fallback and are labeled accordingly in the method page.
+
 **Changes.** Solo transcriptions were re-indexed and aligned in pairs to find
 shared phrases. The catalog stores each matched passage with its note positions,
 alignment, similarity score, solo metadata, and recording links. Scores are
@@ -32,4 +42,6 @@ must credit the source as above.
   remain the property of their rights holders.
 - Recording links point to third-party YouTube videos. JazzTube alignments are
   from <http://mir.audiolabs.uni-erlangen.de/jazztube/>.
+- YouTube candidate links for jazz standards are supplied by WikiMT-X and do
+  not grant rights to the linked recordings.
 - Artist portraits keep their own sources and terms.

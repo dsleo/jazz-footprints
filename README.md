@@ -37,6 +37,22 @@ npm ci && npm run build:listen                # local pitch model
 python3 -m jazzmine.listen_export             # -> static/catalog/listen/
 ```
 
+To add Wikifonia lead sheets to the shared motif-comparison corpus, import them before rebuilding the index:
+
+```sh
+uv sync --project standards_pipeline
+uv run --project standards_pipeline python -m jazzmine import-standards \
+  --wikifonia-url https://www.synthzone.com/files/Wikifonia/Wikifonia.zip
+# or --wikifonia-dir /path/to/Wikifonia-or-Wikifonia.zip
+# if the MXL archive is unavailable, use the supplementary Jazz-tagged ABC source:
+uv run --project standards_pipeline python -m jazzmine import-standards --wikimt-x
+python3 -m jazzmine.joint_store            # rebuilds with WJazzD, JTD, and imported standards
+python3 -m jazzmine.static_export          # publish the updated comparison catalog
+python3 -m jazzmine.video_audit             # check YouTube links in the catalog
+```
+
+The import writes normalized JSON to ignored `data/jazz-standards/`; the comparison loader treats it as a source collection and includes it in source checksums. See [the pipeline notes](standards_pipeline/README.md) for matching, review logs, and MIDI timing conventions.
+
 `data/*.db` stays local; `static/catalog/` is the committed output. Pushing to `main` runs the tests and publishes `static/` to GitHub Pages.
 
 ## Test

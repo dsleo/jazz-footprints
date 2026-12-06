@@ -20,7 +20,7 @@ async function loadIndex(){
   const data=JSON.parse(text);
   marks.parsed=performance.timeOrigin+performance.now();
   solos=data.solos;rows=data.rows;floor=data.floor;shardSize=data.shard_size;
-  return {marks,bytes:bytes.byteLength,textBytes:text.length};
+  return {marks,bytes:bytes.byteLength,textBytes:text.length,total:rows.length};
 }
 function solo(row,side){return solos[row[side==='a'?R.A:R.B]]}
 function recording(s,second){
@@ -48,7 +48,8 @@ function base(row,p){
 function flags(row,p){
   const a=solo(row,'a'),b=solo(row,'b');
   return [!p.decade||Math.floor(a.year/10)*10===Number(p.decade)||Math.floor(b.year/10)*10===Number(p.decade),
-    !p.instrument||a.instrument.toLowerCase()===p.instrument.toLowerCase()||b.instrument.toLowerCase()===p.instrument.toLowerCase()];
+    !p.instrument||a.instrument.toLowerCase()===p.instrument.toLowerCase()||b.instrument.toLowerCase()===p.instrument.toLowerCase(),
+    !p.collection||p.collection!=='standards'||a.source==='Wikifonia'||b.source==='Wikifonia'];
 }
 function filtered(p){
   const ids=[];
@@ -70,7 +71,7 @@ function search(p){
   return {total:ids.length,items:ids.slice(offset,offset+limit).map(item)};
 }
 function facets(p){
-  const counts={decade:new Map(),instrument:new Map(),performer:new Map()};
+  const counts={decade:new Map(),instrument:new Map(),performer:new Map(),collection:new Map()};
   const add=(map,values)=>{for(const v of values)if(v!==null&&v!==undefined&&v!=='')map.set(v,(map.get(v)||0)+1)};
   for(const row of rows){
     if(!base(row,p))continue;
@@ -78,9 +79,11 @@ function facets(p){
     if(fi)add(counts.decade,new Set([a.year&&Math.floor(a.year/10)*10,b.year&&Math.floor(b.year/10)*10].filter(Boolean)));
     if(fd)add(counts.instrument,new Set([a.instrument,b.instrument].filter(Boolean)));
     if(fd&&fi)add(counts.performer,new Set([a.performer,b.performer]));
+    if(fd&&fi&&(a.source==='Wikifonia'||b.source==='Wikifonia'))add(counts.collection,new Set(['standards']));
   }
   return {decade:[...counts.decade].sort((a,b)=>a[0]-b[0]),
-    instrument:[...counts.instrument].sort((a,b)=>b[1]-a[1]),performer:[...counts.performer].sort((a,b)=>b[1]-a[1])};
+    instrument:[...counts.instrument].sort((a,b)=>b[1]-a[1]),performer:[...counts.performer].sort((a,b)=>b[1]-a[1]),
+    collection:[...counts.collection].sort((a,b)=>b[1]-a[1])};
 }
 function influence(p){
   const byName=new Map();for(const s of Object.values(solos)){

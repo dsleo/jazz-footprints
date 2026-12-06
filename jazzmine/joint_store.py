@@ -4,8 +4,10 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import re
 import sqlite3
 import time
+import unicodedata
 from dataclasses import asdict
 from pathlib import Path
 
@@ -14,7 +16,17 @@ from .joint_search import Settings, anchors, beat_durations, extend
 
 
 DEFAULT_STORE = ROOT / "data" / "joint-search.db"
-PIPELINE = "joint-seed-5-right-v3"
+PIPELINE = "joint-seed-5-right-v4"
+
+
+def title_key(title: str) -> str:
+    """Normalize a title for melody-to-recording self-match checks."""
+    text = re.sub(r"\([^)]*\)", " ", title.casefold())
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    words = re.sub(r"[^a-z0-9]+", " ", text).split()
+    if words and words[0] in {"the", "a", "an"}:
+        words = words[1:]
+    return " ".join(words)
 
 
 def overlap(s0: int, s1: int, t0: int, t1: int) -> float:
@@ -81,6 +93,11 @@ def build(path: Path = DEFAULT_STORE, settings: Settings = Settings(),
     started = time.perf_counter()
     batch = []
     for ai, bi, i, j in anchors(solos, settings):
+        a, b = solos[ai], solos[bi]
+        if "Wikifonia" in (a.source, b.source):
+            a_title, b_title = title_key(a.title), title_key(b.title)
+            if a_title and a_title == b_title:
+                continue
         if limit is not None and count >= limit:
             break
         count += 1

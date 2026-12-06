@@ -1,11 +1,12 @@
-const state = {offset:0,nextOffset:null,openId:null,lastTrigger:null,loading:false,request:0,details:{},audio:null,sources:[],playback:null,playbackRevision:0,items:[],decade:'',instrument:'',facetKind:'decade',facetData:null,portraits:{},echoPanel:null,catalog:null,filteredTotal:0,initialResultsReady:false,sort:'evidence'};
+const state = {offset:0,nextOffset:null,openId:null,lastTrigger:null,loading:false,request:0,details:{},audio:null,sources:[],playback:null,playbackRevision:0,items:[],decade:'',instrument:'',collection:'standards',facetKind:'collection',facetData:null,portraits:{},echoPanel:null,catalog:null,filteredTotal:0,initialResultsReady:false,sort:'evidence'};
 const $ = s => document.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct = n => `${Math.round(n*100)}%`;
 const sec = n => {const t=Math.max(0,Math.round(n));return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`};
 const initials = name => String(name||'?').split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join('').toUpperCase();
+const byline = s => s.source==='Wikifonia'?(s.composer||'Unknown composer'):s.performer;
 const params = () => ({min_notes:Number($('#min_notes').value),min_similarity:.8,
-  performer:$('#performer').value.trim(),decade:state.decade,instrument:state.instrument,sort:state.sort});
+  performer:$('#performer').value.trim(),decade:state.decade,instrument:state.instrument,collection:state.collection,sort:state.sort});
 let toastTimer;
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3600)}
 function bringCrateIntoView(){
@@ -34,6 +35,7 @@ async function load(append=false){
     const page=await state.catalog.filtered(params(),state.offset,50);
     if(!append){state.filteredTotal=page.total;refreshFacets(serial)}
     const total=state.filteredTotal;
+    $('#result-context').textContent=state.collection?`${state.catalog.visibleTotal.toLocaleString()} total archive passages · melody comparisons shown`:'Full archive';
     if(!append&&perf()){performance.mark('sm:first-query-ready');try{performance.measure('sm:first-filter','sm:first-query-start','sm:first-query-ready')}catch{}}
     const items=page.items;
     if(serial!==state.request)return;
@@ -47,8 +49,11 @@ async function load(append=false){
 }
 
 const hue = name => [...String(name||'')].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
-const coverPhoto = s => s.cover?{url:s.cover,kind:'cover'}:
-  state.portraits[s.performer]?.image?{url:state.portraits[s.performer].image,kind:'portrait'}:null;
+const coverPhoto = s => {
+  if(s.source==='Wikifonia')return state.portraits[s.composer]?.image?{url:state.portraits[s.composer].image,kind:'portrait'}:null;
+  return s.cover?{url:s.cover,kind:'cover'}:
+    state.portraits[s.performer]?.image?{url:state.portraits[s.performer].image,kind:'portrait'}:null;
+};
 function youtubeDetails(value){
   try{
     const url=new URL(value,location.href),host=url.hostname.replace(/^www\./,'');
@@ -112,8 +117,8 @@ function openVideoDialog(value,title='YouTube recording',trigger=null){
 }
 function closeVideoDialog(){const dialog=$('#video-dialog');if(dialog.open)dialog.close()}
 // Typographic sleeve underneath; the real cover (if the archive finds one) covers it.
-const sleeve = (s,side) => {const photo=coverPhoto(s);return `<span class="sleeve ${side}" style="--h:${hue(s.performer)}"><span class="sleeve-fallback">${esc(initials(s.performer))}<small>${esc(s.title)}</small></span>${photo?`<img loading="lazy" decoding="async" alt="" src="${esc(photo.url)}">`:''}</span>`};
-const crateCard = item => `<div class="crate-card-item" role="listitem"><button type="button" class="crate-card" data-pull="${item.id}" aria-pressed="false" aria-label="Open ${esc(item.a.performer)}, ${esc(item.a.title)}, and ${esc(item.b.performer)}, ${esc(item.b.title)}; ${item.notes} paired notes; ${pct(item.similarity)} similar"><span class="sleeves">${sleeve(item.a,'a')}${sleeve(item.b,'b')}</span><span class="crate-names">${esc(item.a.performer)} ↔ ${esc(item.b.performer)}</span><span class="crate-score">${pct(item.similarity)} similar · ${item.notes} notes</span></button></div>`;
+const sleeve = (s,side) => {const photo=coverPhoto(s),name=byline(s);return `<span class="sleeve ${side}" style="--h:${hue(name)}"><span class="sleeve-fallback">${esc(initials(name))}<small>${esc(s.title)}</small></span>${photo?`<img loading="lazy" decoding="async" alt="" src="${esc(photo.url)}">`:''}</span>`};
+const crateCard = item => `<div class="crate-card-item" role="listitem"><button type="button" class="crate-card" data-pull="${item.id}" aria-pressed="false" aria-label="Open ${esc(byline(item.a))}, ${esc(item.a.title)}, and ${esc(byline(item.b))}, ${esc(item.b.title)}; ${item.notes} paired notes; ${pct(item.similarity)} similar"><span class="sleeves">${sleeve(item.a,'a')}${sleeve(item.b,'b')}</span><span class="crate-names">${esc(byline(item.a))} ↔ ${esc(byline(item.b))}</span><span class="crate-score">${pct(item.similarity)} similar · ${item.notes} notes</span></button></div>`;
 function renderCrate(items,append){
   const strip=$('#crate-strip');
   if(!append){strip.innerHTML='';strip.scrollLeft=0;$('#stage').className='stage';$('#stage').innerHTML=''}
@@ -129,10 +134,10 @@ async function pullPair(id){
   const item=state.items.find(x=>x.id===id);if(!item)return;
   document.querySelectorAll('.crate-card').forEach(c=>c.setAttribute('aria-pressed',String(Number(c.dataset.pull)===id)));
   const stage=$('#stage');stage.className='stage has-pair';
-  stage.innerHTML=`<button type="button" class="stage-open" data-match="${id}" aria-haspopup="dialog" aria-label="Open ${esc(item.a.performer)} and ${esc(item.b.performer)}">${sleeve(item.a,'a')}<span class="stage-x" aria-hidden="true">↔</span>${sleeve(item.b,'b')}</button>
-    <h3>${esc(item.a.performer)} <em>↔</em> ${esc(item.b.performer)}</h3>
+  stage.innerHTML=`<button type="button" class="stage-open" data-match="${id}" aria-haspopup="dialog" aria-label="Open ${esc(byline(item.a))} and ${esc(byline(item.b))}">${sleeve(item.a,'a')}<span class="stage-x" aria-hidden="true">↔</span>${sleeve(item.b,'b')}</button>
+    <h3>${esc(byline(item.a))} <em>↔</em> ${esc(byline(item.b))}</h3>
     <p>${esc(item.a.title)} · ${sec(item.a_track_time)} &nbsp;/&nbsp; ${esc(item.b.title)} · ${sec(item.b_track_time)}</p>
-    <button type="button" class="stage-cta" data-match="${id}" aria-haspopup="dialog"><span>Hear this pair</span><span class="stage-cta-arrow" aria-hidden="true">↗</span></button>`;
+    <button type="button" class="stage-cta" data-match="${id}" aria-haspopup="dialog"><span>Hear this pair</span></button>`;
   await toggleDetail(document.querySelector(`.crate-card[data-pull="${id}"]`));
 }
 const ECHO_TOP_N=70;
@@ -232,7 +237,7 @@ const portrait=name=>{const photo=state.portraits[name];return `<span class="ech
 document.addEventListener('error',e=>{if(e.target.matches?.('.echo-portrait img'))e.target.hidden=true},true);
 
 const INSTRUMENTS={ts:'Tenor sax',as:'Alto sax',ss:'Soprano sax',bs:'Baritone sax',tp:'Trumpet',tb:'Trombone',cl:'Clarinet',p:'Piano',g:'Guitar',vib:'Vibraphone',b:'Bass',fl:'Flute',cor:'Cornet',bcl:'Bass clarinet',voc:'Voice'};
-const FACETS={decade:{label:'Decade',name:v=>`${v}s`},instrument:{label:'Instrument',name:v=>INSTRUMENTS[v]||v.toUpperCase()},performer:{label:'Musician',name:v=>v}};
+const FACETS={decade:{label:'Decade',name:v=>`${v}s`},instrument:{label:'Instrument',name:v=>INSTRUMENTS[v]||v.toUpperCase()},performer:{label:'Musician',name:v=>v},collection:{label:'Melody',name:()=>"Wikifonia lead sheets"}};
 const facetValue = kind => kind==='performer'?$('#performer').value:state[kind];
 async function refreshFacets(serial){
   try{const data=await state.catalog.facets(params());if(serial===state.request){state.facetData=data;renderShelf()}}catch{}
@@ -244,14 +249,14 @@ function renderShelf(){
   const chip=(value,label,count)=>`<button type="button" class="shelf-chip" data-facet-value="${esc(value)}" aria-pressed="${String(value)===current}">${esc(label)}${count==null?'':` <small>${count.toLocaleString()}</small>`}</button>`;
   const search=$('#facet-search'),q=kind==='performer'?search.value.trim().toLowerCase():'';
   search.hidden=kind!=='performer';
-  $('#shelf-chips').innerHTML=chip('','All',null)+data[kind].filter(([v])=>!q||name(v).toLowerCase().includes(q)).map(([v,n])=>chip(v,name(v),n)).join('');
-  const hasFilters=Object.keys(FACETS).some(k=>!!facetValue(k))||Number($('#min_notes').value)>8;
+  $('#shelf-chips').innerHTML=kind==='collection'?`<p class="shelf-note">${state.collection?'Melody comparisons only':'All archive passages'}</p>`:chip('','All',null)+data[kind].filter(([v])=>!q||name(v).toLowerCase().includes(q)).map(([v,n])=>chip(v,name(v),n)).join('');
+  const hasFilters=Object.keys(FACETS).some(k=>k!=='collection'&&!!facetValue(k))||Number($('#min_notes').value)>8;
   $('#open-shelf').classList.toggle('has-pick',hasFilters);
   $('#clear-crate-filters').hidden=!hasFilters;
   renderCrateState();
 }
 function renderCrateState(){
-  const tags=Object.keys(FACETS).filter(k=>facetValue(k)).map(k=>`<button type="button" class="state-tag" data-unset="${k}" aria-label="Remove ${esc(FACETS[k].label)} filter">${esc(FACETS[k].label)}: ${esc(FACETS[k].name(facetValue(k)))} ×</button>`);
+  const tags=Object.keys(FACETS).filter(k=>k!=='collection'&&facetValue(k)).map(k=>`<button type="button" class="state-tag" data-unset="${k}" aria-label="Remove ${esc(FACETS[k].label)} filter">${esc(FACETS[k].label)}: ${esc(FACETS[k].name(facetValue(k)))} ×</button>`);
   if(Number($('#min_notes').value)>8)tags.push(`<button type="button" class="state-tag" data-unset="notes" aria-label="Remove paired notes filter">${$('#min_notes').value}+ notes ×</button>`);
   const el=$('#crate-state');el.hidden=!tags.length;
   el.innerHTML=`${tags.join('')}`;
@@ -267,7 +272,7 @@ function resetSearch(){state.offset=0;state.openId=null;load();if($('.results-ar
 function scorePanel(notes,side,id,solo){
   if(!notes.length)return '';
   return `<section class="score-panel ${side}" aria-label="Score excerpt ${side.toUpperCase()}">
-    <div class="score-heading"><div><span class="score-letter">${side.toUpperCase()}</span><strong>${esc(solo.performer)} · ${esc(solo.title)}</strong></div><span>${notes.length} notes</span></div>
+    <div class="score-heading"><div><span class="score-letter">${side.toUpperCase()}</span><strong>${esc(byline(solo))} · ${esc(solo.title)}</strong></div><span>${notes.length} notes</span></div>
     <div class="score-body"><div class="score-scroll" role="region" tabindex="0" aria-label="Scrollable score for ${esc(solo.performer)} playing ${esc(solo.title)}"><div class="score-paper" id="score-${id}-${side}" role="img" aria-label="Staff notation for ${esc(solo.performer)} playing ${esc(solo.title)}"></div></div></div>
     <div class="score-footer"><span>${sec(notes[0].track_time)}–${sec(notes[notes.length-1].track_time)} in source track</span><button type="button" class="score-play" data-play="${side}" data-detail="${id}" aria-label="Play MIDI transcription for ${esc(solo.performer)} — ${esc(solo.title)}" title="Play MIDI transcription"><span aria-hidden="true">▶</span></button></div>
   </section>`;
@@ -351,16 +356,17 @@ async function renderScores(d){
 function mediaSection(d,side){
   const s=d[side],time=d[`${side}_track_time`];
   const recording=d[`recording_${side}`];
-  const source=s.source_url?`<a href="${esc(s.source_url)}" target="_blank" rel="noopener noreferrer">${s.source==='DTL1000'?'DTL1000 solo details':'Source transcription'} ↗</a>`:'';
+  const source=s.source_url?`<a href="${esc(s.source_url)}" target="_blank" rel="noopener noreferrer">${s.source==='DTL1000'?'DTL1000 solo details':s.source==='Wikifonia'?'Wikifonia lead sheet':'Source transcription'} ↗</a>`:'';
   const alignment=recording?.aligned?`<a href="${esc(recording.source_url)}" target="_blank" rel="noopener noreferrer">JazzTube alignment ↗</a>`:'';
   const provenance=(source||alignment)?`<details class="provenance-info"><summary aria-label="Open source information" title="Source information">i</summary><div class="provenance-popover">${source}${alignment}</div></details>`:'';
-  return `<div class="panel-listen"><div class="listen-links">${recording?`<button type="button" class="youtube-link" data-youtube-url="${esc(recording.url)}" data-video-title="${esc(`${s.performer} · ${s.title}`)}"><span class="youtube-mark">▶</span> ${recording.verified?'Play verified recording':recording.aligned?'Play JazzTube video':recording.estimated?'Play likely recording':'Open candidate video'}${recording.time_seconds!=null?` at ${sec(recording.time_seconds)}`:''} <span aria-hidden="true">↗</span></button>`:'<span class="no-video">No matched video</span>'}${provenance}</div>
+  return `<div class="panel-listen"><div class="listen-links">${recording?`<button type="button" class="youtube-link" data-youtube-url="${esc(recording.url)}" data-video-title="${esc(`${byline(s)} · ${s.title}`)}"><span class="youtube-mark">▶</span> ${recording.verified?'Play verified recording':recording.aligned?'Play JazzTube video':recording.estimated?'Play likely recording':'Open candidate video'}${recording.time_seconds!=null?` at ${sec(recording.time_seconds)}`:''} <span aria-hidden="true">↗</span></button>`:'<span class="no-video">No matched video</span>'}${provenance}</div>
   </div>`;
 }
 
 function albumVisual(s,side){
   const photo=coverPhoto(s),portrait=photo?.kind==='portrait';
-  return `<div class="album-visual" data-side="${side}"><div class="album-placeholder" aria-hidden="true"></div>${photo?`<img class="album-art" src="${esc(photo.url)}" alt="${portrait?`Photo of ${esc(s.performer)}; album cover unavailable`:`Album cover for ${esc(s.album||s.title)}`}" onerror="this.hidden=true">`:''}</div>`;
+  const portraitName=s.source==='Wikifonia'?(s.composer||'Unknown composer'):s.performer;
+  return `<div class="album-visual" data-side="${side}"><div class="album-placeholder" aria-hidden="true"></div>${photo?`<img class="album-art" src="${esc(photo.url)}" alt="${portrait?`Portrait of ${esc(portraitName)}`:`Album cover for ${esc(s.album||s.title)}`}" onerror="this.hidden=true">`:''}</div>`;
 }
 
 function artistPanel(d,side){
@@ -369,7 +375,7 @@ function artistPanel(d,side){
   const trackName=recordingUrl?`<a class="track-link" href="${recordingUrl}" target="_blank" rel="noopener noreferrer">${esc(s.title)} <span aria-hidden="true">↗</span></a>`:esc(s.title);
   return `<article class="artist-panel ${side}">
     <div class="artist-visual">${albumVisual(s,side)}</div>
-    <div class="artist-info"><header class="artist-heading"><div class="side-tag">${side.toUpperCase()}</div><div><h3>${esc(s.performer)}</h3><p class="artist-meta">${esc(s.recording_date||s.year||'Date unknown')}</p></div></header>
+    <div class="artist-info"><header class="artist-heading"><div class="side-tag">${side.toUpperCase()}</div><div><h3>${esc(byline(s))}</h3><p class="artist-meta">${s.source==='Wikifonia'?'Composer':esc(s.recording_date||s.year||'Date unknown')}</p></div></header>
       <div class="track-heading"><div><h4>${trackName}</h4>${s.album?`<p>${esc(s.album)}</p>`:''}</div></div>
       ${scorePanel(d[`${side}_notes`],side,d.id,s)}
       ${mediaSection(d,side)}</div>
@@ -377,7 +383,7 @@ function artistPanel(d,side){
 }
 
 function detailHTML(d){
-  return `<div class="pair-card"><header class="pair-card-head"><div><p class="small-caps">A closer listen</p><h2 id="pair-dialog-title">${esc(d.a.performer)} <em>↔</em> ${esc(d.b.performer)}</h2></div><button type="button" class="dialog-close" data-close-pair aria-label="Close pair detail">×</button></header>
+  return `<div class="pair-card"><header class="pair-card-head"><div><p class="small-caps">A closer listen</p><h2 id="pair-dialog-title">${esc(byline(d.a))} <em>↔</em> ${esc(byline(d.b))}</h2></div><button type="button" class="dialog-close" data-close-pair aria-label="Close pair detail">×</button></header>
     <div class="pair-split">${artistPanel(d,'a')}${artistPanel(d,'b')}</div>
     <div class="pair-card-score"><div class="paired-stat"><div class="paired-stat-top"><strong>${d.notes}</strong><button type="button" class="alignment-toggle" data-toggle-alignment aria-expanded="false" aria-controls="alignment-panel-${d.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 10l12-2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Compare notes</button></div><span>paired notes</span></div><div><strong>${pct(d.similarity)}</strong><span>similarity</span></div><div><strong>${d.gaps}</strong><span>extra notes</span></div></div>
     <div class="alignment-score-cell" id="alignment-panel-${d.id}" hidden>${alignmentPanel(d)}</div>
@@ -444,7 +450,7 @@ window.Footprints={playTranscript,pausePlayback:pauseTranscript,resumePlayback:r
 document.addEventListener('click',event=>{
   const video=event.target.closest('[data-youtube-url]');
   if(video){event.preventDefault();openVideoDialog(video.dataset.youtubeUrl,video.dataset.videoTitle||'YouTube recording',video);return}
-  const facetKind=event.target.closest('[data-facet-kind]');if(facetKind){state.facetKind=facetKind.dataset.facetKind;renderShelf()}
+  const facetKind=event.target.closest('[data-facet-kind]');if(facetKind){const kind=facetKind.dataset.facetKind;state.facetKind=kind;if(kind==='collection'){state.collection=state.collection?'':'standards';renderShelf();resetSearch()}else renderShelf()}
   const facetChip=event.target.closest('[data-facet-value]');if(facetChip)pickFacet(facetChip.dataset.facetValue);
   if(event.target.closest('#open-shelf')){const options=$('#crate-options'),button=$('#open-shelf'),open=options.hidden;options.hidden=!open;button.setAttribute('aria-expanded',String(open));$('#sort-options').hidden=true;$('#open-sort').setAttribute('aria-expanded','false')}
   if(event.target.closest('#open-sort')){const options=$('#sort-options'),button=$('#open-sort'),open=options.hidden;options.hidden=!open;button.setAttribute('aria-expanded',String(open));$('#crate-options').hidden=true;$('#open-shelf').setAttribute('aria-expanded','false')}
@@ -452,7 +458,7 @@ document.addEventListener('click',event=>{
   if(event.target.closest('#clear-sort')){state.sort='evidence';document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sort==='evidence')));resetSearch()}
   if(!event.target.closest('#crate-options,#sort-options,#open-shelf,#open-sort')){for(const [panel,btn] of [['#crate-options','#open-shelf'],['#sort-options','#open-sort']]){$(panel).hidden=true;$(btn).setAttribute('aria-expanded','false')}}
   const sorting=event.target.closest('[data-sort]');if(sorting){state.sort=sorting.dataset.sort;document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',String(b===sorting)));$('#sort-options').hidden=true;$('#open-sort').setAttribute('aria-expanded','false');resetSearch()}
-  if(event.target.closest('#clear-crate-filters')){state.decade='';state.instrument='';$('#performer').value='';$('#min_notes').value=8;updateOutputs();resetSearch()}
+  if(event.target.closest('#clear-crate-filters')){state.decade='';state.instrument='';state.collection='standards';$('#performer').value='';$('#min_notes').value=8;updateOutputs();resetSearch()}
   const pull=event.target.closest('[data-pull]');if(pull)pullPair(Number(pull.dataset.pull));
   if(event.target.closest('#echo-search-toggle'))setEchoSearchOpen($('#echo-search-field').hidden);
   else if(!event.target.closest('#echo-search-field'))setEchoSearchOpen(false);

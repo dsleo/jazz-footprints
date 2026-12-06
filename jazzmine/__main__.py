@@ -21,6 +21,18 @@ def main():
     jtd = sub.add_parser("import-jtd-pilot", help="Import a balanced Jazz Trio Database pilot")
     jtd.add_argument("archive", help="Path to the Jazz Trio Database annotations ZIP")
     jtd.add_argument("--limit", type=int, default=120)
+    standards = sub.add_parser("import-standards", help="Import Wikifonia lead sheets into the comparison corpus")
+    source = standards.add_mutually_exclusive_group(required=True)
+    source.add_argument("--wikifonia-dir", help="Directory of .mxl files or local Wikifonia.zip")
+    source.add_argument("--wikifonia-url", help="URL of Wikifonia.zip")
+    source.add_argument("--wikimt-x", action="store_true", help="Use the supplementary WikiMT-X dataset, filtered to genre Jazz")
+    standards.add_argument("--wikimt-x-jsonl", help="Local WikiMT-X JSONL file (with --wikimt-x)")
+    standards.add_argument("--output-dir", default="data/jazz-standards")
+    standards.add_argument("--standards-json", help="Use a local JazzStandards.json")
+    video_search = sub.add_parser("discover-standard-videos", help="Find reviewable YouTube recording candidates for imported standards")
+    video_search.add_argument("--offset", type=int, default=0)
+    video_search.add_argument("--limit", type=int, help="Number of standards to search (default: all)")
+    video_search.add_argument("--workers", type=int, default=3)
     sub.add_parser("build", help="Build the candidate search index")
     sub.add_parser("evaluate", help="Report synthetic sensitivity and human review progress")
     videos = sub.add_parser("discover-videos", help="Find duration-matched YouTube recordings")
@@ -63,6 +75,31 @@ def main():
         from pathlib import Path
         from .jtd import import_pilot
         print(json.dumps(import_pilot(Path(args.archive), limit=args.limit), indent=2))
+    elif args.command == "import-standards":
+        from pathlib import Path
+        if args.wikimt_x:
+            from jazz_standards.pipeline import run_wikimt_x
+            matched, scanned, jazz_rows = run_wikimt_x(
+                output=Path(args.output_dir),
+                standards_path=Path(args.standards_json) if args.standards_json else None,
+                wikimt_path=Path(args.wikimt_x_jsonl) if args.wikimt_x_jsonl else None,
+            )
+            print(json.dumps({"source": "WikiMT-X", "genre": "Jazz", "jazz_rows": jazz_rows,
+                              "scanned": scanned, "imported_standards": matched,
+                              "output": str(Path(args.output_dir))}, indent=2))
+        else:
+            from jazz_standards.pipeline import run_pipeline
+            matched, scanned = run_pipeline(
+                wikifonia=Path(args.wikifonia_dir or "."),
+                output=Path(args.output_dir),
+                standards_path=Path(args.standards_json) if args.standards_json else None,
+                wikifonia_url=args.wikifonia_url,
+            )
+            print(json.dumps({"scanned_musicxml": scanned, "imported_standards": matched,
+                              "output": str(Path(args.output_dir))}, indent=2))
+    elif args.command == "discover-standard-videos":
+        from .standard_videos import discover
+        print(json.dumps(discover(offset=args.offset, limit=args.limit, workers=args.workers), indent=2))
     elif args.command == "build":
         print(json.dumps(build_index(), indent=2))
     elif args.command == "evaluate":

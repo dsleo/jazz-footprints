@@ -164,11 +164,16 @@ def _record(a: Solo, b: Solo, i: int, j: int, exact_len: int,
     rhythm_sim = _rhythm_similarity(a, b, aligned)
     distinct = max(0.0, min(1.0, 1 - math.log1p(df - 1) / math.log(max(2, corpus_size))))
     periodicity = max(_periodicity(xa[a_start:a_end]), _periodicity(xb[b_start:b_end]))
-    same_performer = int(a.performer.casefold() == b.performer.casefold()
+    same_performer = int("Wikifonia" not in (a.source, b.source)
+                         and a.performer.casefold() == b.performer.casefold()
                          and not a.performer.startswith("Possible: ")
                          and a.performer != "Unknown soloist")
     if a.source == b.source == "WJazzD":
         same_composition = int(a.composition_id == b.composition_id)
+    elif "Wikifonia" in (a.source, b.source):
+        # A lead sheet is a melodic reference for a performance of the tune,
+        # not a same-composition penalty that should hide that comparison.
+        same_composition = 0
     else:
         title_a = "".join(c for c in a.title.casefold() if c.isalnum())
         title_b = "".join(c for c in b.title.casefold() if c.isalnum())

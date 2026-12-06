@@ -15,8 +15,6 @@
 .stage-cta:hover { transform: translateY(-2px); background: #873c28; box-shadow: 0 5px 0 #713321; }
 .stage-cta:active { transform: translateY(1px); box-shadow: 0 1px 0 #713321; }
 .stage-cta:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
-.stage-cta-arrow { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid #fff8e87a; border-radius: 50%; font-size: 15px; transition: transform .18s ease-out; }
-.stage-cta:hover .stage-cta-arrow { transform: translate(1px,-1px); }
 .stage-open { display: flex; align-items: center; justify-content: center; gap: clamp(6px,2vw,20px); padding: 0; border: 0; background: transparent; width: 100%; }
 .stage-open .sleeve { width: min(34vw, 230px); }
 .stage-open .sleeve.a { transform: rotate(-2deg); }
@@ -45,7 +43,7 @@
 .crate::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(#5a4430, #46341f); border-top: 2px solid #7a5c3c; pointer-events: none; }
 .crate-strip { padding-bottom: 34px; }
 @media (min-width: 900px) { .crate { margin: 48px 0 0; } .crate-card-item { flex-basis: 200px; } }
-@media (prefers-reduced-motion: reduce) { .stage.has-pair { animation: none; } .sleeve, .crate-card, .stage-cta,.stage-cta-arrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .stage.has-pair { animation: none; } .sleeve, .crate-card, .stage-cta { transition: none; } }
 
 /* Facet shelf: dividers that re-file the crate by decade, instrument or musician. */
 .shelf { margin: 0 0 4px; }
@@ -65,6 +63,7 @@
 .crate-options .shelf-kinds button { border-color: #cacabe; background: #fbf9f2; color: #3d4238; }
 .crate-options .shelf-kinds button[aria-pressed="true"] { border-color: var(--rust); background: var(--rust); color: #fff8eb; }
 .crate-options .shelf-chips { padding: 0 0 12px; }
+.crate-options .shelf-note { margin: 0; color: #3d4238; font: 12px/1.5 var(--ui); }
 .crate-options .shelf-chip { min-height: 36px; border-radius: 3px; background: #e8e2d3; color: #3d4238; }
 .crate-options .shelf-chip[aria-pressed="true"] { background: #a54d32; color: #fff8eb; }
 .crate-result-settings { border-top: 1px solid #d6d4c9; padding-top: 14px; }

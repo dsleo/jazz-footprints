@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "data" / "wjazzd.db"
 STORE = ROOT / "data" / "workbench.db"
+STANDARDS_DATA = ROOT / "data" / "jazz-standards" / "dataset.jsonl"
 
 
 @dataclass(slots=True)
@@ -38,6 +39,10 @@ class Solo:
     source: str = "WJazzD"
     source_id: str = ""
     source_url: str = ""
+    composer: str = ""
+    video_id: str | None = None
+    video_title: str = ""
+    video_channel: str = ""
     _intervals: list[int] | None = field(default=None, init=False, repr=False)
     _ioi_beats: list[float] | None = field(default=None, init=False, repr=False)
     _ioi_seconds: list[float] | None = field(default=None, init=False, repr=False)
@@ -78,6 +83,11 @@ def combined_source_checksum() -> str:
     jtd_path = ROOT / "data" / "jtd.db"
     if jtd_path.exists():
         paths.append(jtd_path)
+    if STANDARDS_DATA.exists():
+        paths.append(STANDARDS_DATA)
+    standards_videos = STANDARDS_DATA.with_name("youtube_candidates.json")
+    if standards_videos.exists():
+        paths.append(standards_videos)
     if len(paths) == 1:
         return source_checksum()
     h = hashlib.sha256()
@@ -258,6 +268,10 @@ def load_combined_corpus(require_dtl: bool = False) -> dict[int, Solo]:
         if set(solos) & set(jtd):
             raise ValueError("JTD and another collection share solo IDs")
         solos.update(jtd)
+    standards = load_standards_corpus()
+    if set(solos) & set(standards):
+        raise ValueError("Wikifonia standard IDs overlap another collection")
+    solos.update(standards)
     return solos
 
 
@@ -300,6 +314,65 @@ def load_jtd_corpus(path: Path | None = None) -> dict[int, Solo]:
             )
     finally:
         db.close()
+    return solos
+
+
+def load_standards_corpus(path: Path | None = None) -> dict[int, Solo]:
+    """Load MIDI-ready Wikifonia lead sheets into the shared comparison corpus."""
+    path = path or STANDARDS_DATA
+    if not path.exists():
+        return {}
+    video_path = path.with_name("youtube_candidates.json")
+    video_candidates = json.loads(video_path.read_text(encoding="utf-8")) if video_path.exists() else {}
+    solos: dict[int, Solo] = {}
+    with path.open(encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, 1):
+            if not line.strip():
+                continue
+            song = json.loads(line)
+            song_id = str(song.get("id") or "").strip()
+            title = str(song.get("title") or "").strip()
+            if not song_id or not title:
+                raise ValueError(f"Invalid Wikifonia dataset row at {path}:{line_number}: missing ID/title")
+            notes = song.get("notes") or []
+            if not notes:
+                continue
+            bpm = float(song.get("default_tempo_bpm") or 120)
+            if bpm <= 0:
+                bpm = 120.0
+            seconds_per_beat = 60.0 / bpm
+            notes = sorted(notes, key=lambda event: float(event["onset_beats"]))
+            pitches = [int(event["midi"]) for event in notes]
+            beat_positions = [float(event["onset_beats"]) for event in notes]
+            onsets = [beat * seconds_per_beat for beat in beat_positions]
+            durations = [float(event["duration_beats"]) * seconds_per_beat for event in notes]
+            chord_events = sorted(song.get("chords") or [], key=lambda event: float(event["onset_beats"]))
+            chord_onsets = [float(event["onset_beats"]) for event in chord_events]
+            note_chords = []
+            for beat in beat_positions:
+                chord_index = bisect.bisect_right(chord_onsets, beat) - 1
+                note_chords.append(chord_events[chord_index].get("symbol") if chord_index >= 0 else None)
+            mid = _stable_external_id(f"wikifonia:{song_id}", 6_000_000)
+            trackid = _stable_external_id(song_id, 7_000_000)
+            if mid in solos:
+                raise ValueError(f"Wikifonia standard ID collision: {song_id}")
+            composer = str(song.get("composer") or "").strip()
+            video = video_candidates.get(song_id, {})
+            solos[mid] = Solo(
+                melid=mid, trackid=trackid, performer=(f"Composer: {composer}" if composer else "Unknown composer"),
+                title=title, album="Wikifonia lead sheet", album_artist="Wikifonia",
+                instrument="lead sheet melody", recording_date="", year=None,
+                composition_id=_stable_external_id(song_id, 8_000_000), solo_start=0.0,
+                musicbrainz_id=None, pitches=pitches, onsets=onsets, durations=durations,
+                eventids=list(range(1, len(notes) + 1)), beat_positions=beat_positions,
+                phrase_ids=[None] * len(notes), chords=note_chords, source="Wikifonia",
+                source_id=song_id,
+                source_url=("https://huggingface.co/datasets/sander-wood/wikimt-x"
+                            if str(song.get("source_file", "")).startswith("wikimt-x:")
+                            else "https://huggingface.co/datasets/sander-wood/wikimusictext"),
+                composer=composer, video_id=video.get("video_id"),
+                video_title=video.get("title") or "", video_channel=video.get("channel") or "",
+            )
     return solos
 
 

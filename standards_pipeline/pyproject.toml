@@ -1,0 +1,21 @@
+[project]
+name = "jazz-standards-pipeline"
+version = "0.1.0"
+description = "Build a MIDI-ready lead-sheet dataset from Wikifonia and JazzStandards"
+requires-python = ">=3.11"
+dependencies = [
+    "music21>=9.1,<10",
+    "rapidfuzz>=3.9,<4",
+    "mido>=1.3,<2",
+    "requests>=2.31,<3",
+]
+
+[project.scripts]
+jazz-standards = "jazz_standards.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jazz_standards"]
