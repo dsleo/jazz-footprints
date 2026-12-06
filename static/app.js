@@ -1,4 +1,4 @@
-const state = {offset:0,nextOffset:null,openId:null,lastTrigger:null,loading:false,request:0,details:{},audio:null,sources:[],playback:null,playbackRevision:0,items:[],decade:'',instrument:'',collection:'standards',facetKind:'collection',facetData:null,portraits:{},echoPanel:null,catalog:null,filteredTotal:0,initialResultsReady:false,sort:'evidence'};
+const state = {offset:0,nextOffset:null,openId:null,lastTrigger:null,loading:false,request:0,details:{},audio:null,sources:[],playback:null,playbackRevision:0,items:[],decade:'',instrument:'',collection:'',facetKind:'collection',facetData:null,portraits:{},echoPanel:null,catalog:null,filteredTotal:0,initialResultsReady:false,sort:'evidence'};
 const $ = s => document.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct = n => `${Math.round(n*100)}%`;
@@ -458,7 +458,7 @@ document.addEventListener('click',event=>{
   if(event.target.closest('#clear-sort')){state.sort='evidence';document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sort==='evidence')));resetSearch()}
   if(!event.target.closest('#crate-options,#sort-options,#open-shelf,#open-sort')){for(const [panel,btn] of [['#crate-options','#open-shelf'],['#sort-options','#open-sort']]){$(panel).hidden=true;$(btn).setAttribute('aria-expanded','false')}}
   const sorting=event.target.closest('[data-sort]');if(sorting){state.sort=sorting.dataset.sort;document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',String(b===sorting)));$('#sort-options').hidden=true;$('#open-sort').setAttribute('aria-expanded','false');resetSearch()}
-  if(event.target.closest('#clear-crate-filters')){state.decade='';state.instrument='';state.collection='standards';$('#performer').value='';$('#min_notes').value=8;updateOutputs();resetSearch()}
+  if(event.target.closest('#clear-crate-filters')){state.decade='';state.instrument='';state.collection='';$('#performer').value='';$('#min_notes').value=8;updateOutputs();resetSearch()}
   const pull=event.target.closest('[data-pull]');if(pull)pullPair(Number(pull.dataset.pull));
   if(event.target.closest('#echo-search-toggle'))setEchoSearchOpen($('#echo-search-field').hidden);
   else if(!event.target.closest('#echo-search-field'))setEchoSearchOpen(false);
