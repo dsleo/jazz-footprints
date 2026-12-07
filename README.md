@@ -10,7 +10,7 @@ The archive covers 1,558 transcribed solos (456 horn solos from the [Weimar Jazz
 - **Pair view:** score excerpts, MIDI playback and links to the recordings.
 - **Echoes:** a timeline of musicians and their strongest connections.
 - **Listen & Find:** record or upload a line and search the horn solos, all in the browser.
-- **[Who echoes whom](static/stats.html):** a short tour of cross-performer echoes, the closest jazz-standard melody pairs, which musicians' solos match standards, and self-quotation rates normalized by solo appearances.
+- **[Who echoes whom](static/stats.html):** a short tour of cross-performer echoes, the most echoed jazz standards and closest melody pairs, which musicians' solos match standards, and self-quotation rates normalized by solo appearances.
 
 A match means similar notes, not proof of borrowing.
 

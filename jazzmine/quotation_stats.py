@@ -15,6 +15,7 @@ import gzip
 import json
 import re
 import statistics
+import unicodedata
 from collections import Counter, defaultdict
 
 from .corpus import ROOT
@@ -40,6 +41,11 @@ def orient(r: list, early_is_a: bool) -> dict:
 def quality(ev: dict) -> tuple:
     """Prefer passages you can also watch, then longer and closer ones."""
     return (ev["ve"] is not None and ev["vl"] is not None, ev["n"] * ev["s"])
+
+
+def title_key(value: str) -> str:
+    value = unicodedata.normalize("NFKD", value or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]", "", value)
 
 
 def collect(index: dict) -> dict:
@@ -89,6 +95,11 @@ def build(index: dict) -> dict:
                 melody_pairs[key] = r
         elif a_melody != b_melody and r[6] >= STRONG_N and r[8] >= STRONG_SIM:
             melody_id, solo_id = (int(r[0]), int(r[1])) if a_melody else (int(r[1]), int(r[0]))
+            melody, solo = solos[str(melody_id)], solos[str(solo_id)]
+            if title_key(melody["title"]) == title_key(solo["title"]):
+                continue
+            if title_key(melody.get("composer", "")) == title_key(solo["performer"]):
+                continue
             key = (melody_id, solo_id)
             if stronger(r, melody_quotes.get(key)):
                 melody_quotes[key] = r
@@ -101,10 +112,15 @@ def build(index: dict) -> dict:
 
     melody_solos_by_musician: dict[str, set[int]] = defaultdict(set)
     melodies_by_musician: dict[str, set[int]] = defaultdict(set)
+    solo_ids_by_melody: dict[int, set[int]] = defaultdict(set)
+    musicians_by_melody: dict[int, set[str]] = defaultdict(set)
     for melody_id, solo_id in melody_quotes:
-        musician = solos[str(solo_id)]["performer"]
+        melody, solo = solos[str(melody_id)], solos[str(solo_id)]
+        musician = solo["performer"]
         melody_solos_by_musician[musician].add(solo_id)
         melodies_by_musician[musician].add(melody_id)
+        solo_ids_by_melody[melody_id].add(solo_id)
+        musicians_by_melody[melody_id].add(musician)
     standard_rank = [
         {"name": name, "solos": count, "matched_solos": len(melody_solos_by_musician[name]),
          "melodies": len(melodies_by_musician[name]),
@@ -113,6 +129,17 @@ def build(index: dict) -> dict:
         if count >= MIN_SOLOS and melody_solos_by_musician[name]
     ]
     standard_rank.sort(key=lambda row: (-row["rate"], -row["matched_solos"], row["name"]))
+    melody_echo_rank = []
+    for melody_id, matched_solos in solo_ids_by_melody.items():
+        melody = solos[str(melody_id)]
+        musicians = musicians_by_melody[melody_id]
+        musician_label = f"{len(musicians)} {'musician' if len(musicians) == 1 else 'musicians'}"
+        appearances_label = f"{len(matched_solos)} {'solo appearance' if len(matched_solos) == 1 else 'solo appearances'}"
+        melody_echo_rank.append({"name": melody["title"], "value": len(musicians),
+                                 "solo_appearances": len(matched_solos),
+                                 "label": musician_label,
+                                 "sub": f"{appearances_label} · {melody.get('composer') or 'Unknown composer'}"})
+    melody_echo_rank.sort(key=lambda row: (-row["value"], -row["solo_appearances"], row["name"]))
 
     self_solos_by_musician: dict[str, set[int]] = defaultdict(set)
     self_pairs_by_musician: dict[str, list[tuple[tuple[int, int], list]]] = defaultdict(list)
@@ -300,8 +327,13 @@ def build(index: dict) -> dict:
                        "big": f"{best[8] * 100:.1f}%",
                        "text": f"{left['title']} and {right['title']} have the closest matched phrase: "
                                f"{best[8] * 100:.1f}% similarity across {best[6]} notes. Explore the ten closest unique melody pairs "
-                               "within the catalog's 8-note, 80%-similarity floor.",
-                       "subjects": [{"name": "Closest melody pairs", "items": melody_pair_items}]})
+                               f"within the catalog's 8-note, 80%-similarity floor. {melody_echo_rank[0]['name']} is the most echoed standard: "
+                               f"{melody_echo_rank[0]['label']} across {melody_echo_rank[0]['solo_appearances']} solo appearances.",
+                       "subjects": [{"name": "Closest melody pairs", "items": melody_pair_items}],
+                       "ranking": {"title": "Most echoed jazz-standard melodies",
+                                   "explain": f"Ranked by distinct musicians with a strong match ({STRONG_N}+ notes, {STRONG_SIM:.0%}+ similarity). "
+                                              "Each melody–solo pair counts once; same-title comparisons and the composer's own performances are excluded.",
+                                   "rows": melody_echo_rank[:10]}})
     if standard_rank:
         top = standard_rank[:2]
         slides.append({"id": "standard-quotes", "kicker": "Who quotes the standards?",
