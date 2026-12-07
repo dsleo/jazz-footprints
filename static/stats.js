@@ -85,16 +85,17 @@ const toNotes = list => list.map(n => ({ pitch: n[0], onset: n[1], duration: n[2
 function scorePanel(letter, solo, notes, sec, cls) {
   const sp = el("section", null, "score-panel " + cls);
   const head = el("div", null, "score-heading"), who = el("div");
-  who.append(el("span", letter, "score-letter"), el("strong", `${solo.p} · ${solo.t}`));
+  const melody = solo.source === "Wikifonia";
+  who.append(el("span", letter, "score-letter"), el("strong", melody ? solo.t : `${solo.p} · ${solo.t}`));
   head.append(who, el("span", `${notes.length} notes`));
-  const paper = el("div", null, "score-paper", { role: "img", "aria-label": `Staff notation for ${solo.p} playing ${solo.t}` });
+  const paper = el("div", null, "score-paper", { role: "img", "aria-label": melody ? `Staff notation for the melody ${solo.t}` : `Staff notation for ${solo.p} playing ${solo.t}` });
   const scroll = el("div", null, "score-scroll", { role: "region", tabindex: "0" }); scroll.append(paper);
   const body = el("div", null, "score-body"); body.append(scroll);
   const foot = el("div", null, "score-footer");
   const play = el("button", null, "score-play", { type: "button", title: "Play MIDI transcription", "aria-label": `Play MIDI transcription for ${solo.p}, ${solo.t}` });
   play.append(el("span", "▶", null, { "aria-hidden": "true" }));
   play.onclick = () => togglePlay(play, notes);
-  foot.append(el("span", String(solo.y)), play);
+  foot.append(el("span", melody ? `Composer: ${solo.composer || "Unknown"}` : String(solo.y)), play);
   sp.append(head, body, foot);
   const links = el("div", null, "listen-links");
   if (solo.v && sec != null) {
@@ -183,7 +184,7 @@ const intro = el("section", null, "slide intro");
 const sc = data.scope;
 intro.append(el("div", null, "copy"));
 intro.firstChild.append(el("p", "A listening tour · WJazzD + JTD", "small-caps"),
-  Object.assign(el("h1", "Who echoes "), { }), el("p", `We searched ${fmt(1558)} transcribed jazz solos for the same phrase turning up in different recordings. So whose phrases travel furthest?`, "deck-text"));
+  Object.assign(el("h1", "Who echoes "), { }), el("p", `We compared ${fmt(sc.performance_solos)} jazz solos with each other and ${fmt(sc.standard_melodies)} jazz-standard melodies. Which phrases travel furthest?`, "deck-text"));
 intro.querySelector("h1").append(el("em", "whom"));
 const facts = el("div", null, "facts");
 for (const [n, t] of [[fmt(sc.solo_pairs), "substantial solo-pair matches"], [sc.musicians, "musicians"], [sc.median_lag + " yrs", "median gap, source to echo"]]) { const d = el("div"); d.append(el("strong", n), el("span", t)); facts.append(d); }

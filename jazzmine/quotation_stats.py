@@ -49,6 +49,8 @@ def collect(index: dict) -> dict:
         if r[6] < STRONG_N or r[8] < STRONG_SIM:
             continue
         a, b = solos[str(r[0])], solos[str(r[1])]
+        if a["source"] == "Wikifonia" or b["source"] == "Wikifonia":
+            continue
         if a["composition_id"] == b["composition_id"] or a["year"] == b["year"] or a["performer"] == b["performer"]:
             continue
         ev = orient(r, a["year"] < b["year"])
@@ -65,15 +67,78 @@ def build(index: dict) -> dict:
     solos = index["solos"]
     pairs = collect(index)
     who = lambda i: solos[str(i)]["performer"]
-    n_solos = Counter(s["performer"] for s in solos.values())
+    n_solos = Counter(s["performer"] for s in solos.values() if s["source"] != "Wikifonia")
+    n_performance_solos = n_solos
+
+    # Keep one best passage per distinct melody pair, melody/solo pair, and
+    # self-quotation solo pair. Incidence rankings below count each solo once.
+    melody_pairs: dict[tuple[int, int], list] = {}
+    melody_quotes: dict[tuple[int, int], list] = {}
+    self_quotes: dict[tuple[int, int], list] = {}
+    def stronger(candidate: list, current: list | None) -> bool:
+        return current is None or (candidate[8], candidate[6]) > (current[8], current[6])
+
+    for r in index["rows"]:
+        a, b = solos[str(r[0])], solos[str(r[1])]
+        if a["composition_id"] == b["composition_id"]:
+            continue
+        a_melody, b_melody = a["source"] == "Wikifonia", b["source"] == "Wikifonia"
+        if a_melody and b_melody:
+            key = tuple(sorted((int(r[0]), int(r[1]))))
+            if stronger(r, melody_pairs.get(key)):
+                melody_pairs[key] = r
+        elif a_melody != b_melody and r[6] >= STRONG_N and r[8] >= STRONG_SIM:
+            melody_id, solo_id = (int(r[0]), int(r[1])) if a_melody else (int(r[1]), int(r[0]))
+            key = (melody_id, solo_id)
+            if stronger(r, melody_quotes.get(key)):
+                melody_quotes[key] = r
+        elif (not a_melody and not b_melody and a["performer"] == b["performer"]
+              and a["composition_id"] != b["composition_id"]
+              and r[6] >= STRONG_N and r[8] >= STRONG_SIM):
+            key = tuple(sorted((int(r[0]), int(r[1]))))
+            if stronger(r, self_quotes.get(key)):
+                self_quotes[key] = r
+
+    melody_solos_by_musician: dict[str, set[int]] = defaultdict(set)
+    melodies_by_musician: dict[str, set[int]] = defaultdict(set)
+    for melody_id, solo_id in melody_quotes:
+        musician = solos[str(solo_id)]["performer"]
+        melody_solos_by_musician[musician].add(solo_id)
+        melodies_by_musician[musician].add(melody_id)
+    standard_rank = [
+        {"name": name, "solos": count, "matched_solos": len(melody_solos_by_musician[name]),
+         "melodies": len(melodies_by_musician[name]),
+         "rate": round(100 * len(melody_solos_by_musician[name]) / count, 1)}
+        for name, count in n_performance_solos.items()
+        if count >= MIN_SOLOS and melody_solos_by_musician[name]
+    ]
+    standard_rank.sort(key=lambda row: (-row["rate"], -row["matched_solos"], row["name"]))
+
+    self_solos_by_musician: dict[str, set[int]] = defaultdict(set)
+    self_pairs_by_musician: dict[str, list[tuple[tuple[int, int], list]]] = defaultdict(list)
+    for key, r in self_quotes.items():
+        name = solos[str(key[0])]["performer"]
+        self_solos_by_musician[name].update(key)
+        self_pairs_by_musician[name].append((key, r))
+    self_rank = [
+        {"name": name, "solos": count, "matched_solos": len(self_solos_by_musician[name]),
+         "pairs": len(self_pairs_by_musician[name]),
+         "rate": round(100 * len(self_solos_by_musician[name]) / count, 1)}
+        for name, count in n_performance_solos.items()
+        if count >= MIN_SOLOS and self_solos_by_musician[name]
+    ]
+    self_rank.sort(key=lambda row: (-row["rate"], -row["matched_solos"], row["name"]))
+
     years = defaultdict(list)
     for s in solos.values():
-        years[s["performer"]].append(s["year"])
+        if s["source"] != "Wikifonia":
+            years[s["performer"]].append(s["year"])
     # A 1925 solo can only be a source and a 2015 solo only an echo, so each
     # musician's rate divides by the solo pairs that could have matched.
-    ys = sorted(s["year"] for s in solos.values())
+    performance_solos = [s for s in solos.values() if s["source"] != "Wikifonia"]
+    ys = sorted(s["year"] for s in performance_solos)
     can_give, can_take = Counter(), Counter()
-    for s in solos.values():
+    for s in performance_solos:
         can_give[s["performer"]] += len(ys) - bisect.bisect_right(ys, s["year"])
         can_take[s["performer"]] += bisect.bisect_left(ys, s["year"])
     given, taken = Counter(), Counter()
@@ -119,6 +184,62 @@ def build(index: dict) -> dict:
         used.update((ev["e"], ev["l"]))
         ev = {**ev, "ne": passage(ev["e"], ev["e0"], ev["e1"]), "nl": passage(ev["l"], ev["l0"], ev["l1"])}
         return {"name": name, "label": label, "sub": sub, "count": count, "ev": ev}
+
+    def oriented(r: list, first_id: int) -> dict:
+        return orient(r, int(r[0]) == first_id)
+
+    def standard_subject(row: dict) -> dict:
+        name = row["name"]
+        examples = []
+        matches = ((key, r) for key, r in melody_quotes.items() if solos[str(key[1])]["performer"] == name)
+        for (melody_id, solo_id), r in sorted(
+            matches, key=lambda item: (-item[1][8], -item[1][6], solos[str(item[0][0])]["title"]),
+        )[:10]:
+            melody = solos[str(melody_id)]
+            played = solos[str(solo_id)]
+            examples.append(ev_item(oriented(r, melody_id), name, melody["title"],
+                                    f"{played['title']} · {r[8] * 100:.1f}% · {r[6]} notes"))
+        return {"name": name, "big": f"{row['rate']:.1f}%",
+                "text": f"{row['matched_solos']} of {row['solos']} recorded solos by {name} match at least one jazz-standard melody. "
+                        f"Those solos match {row['melodies']} distinct standards.",
+                "items": examples}
+
+    def self_subject(row: dict) -> dict:
+        name = row["name"]
+        examples = []
+        ranked_pairs = sorted(self_pairs_by_musician[name],
+                              key=lambda item: (-item[1][8], -item[1][6], item[0]))[:10]
+        for (left_id, right_id), r in ranked_pairs:
+            left, right = solos[str(left_id)], solos[str(right_id)]
+            label = f"{left['title']} ↔ {right['title']}"
+            examples.append(ev_item(oriented(r, left_id), name, label,
+                                    f"{r[8] * 100:.1f}% · {r[6]} notes · {left['year']} / {right['year']}"))
+        return {"name": name, "big": f"{row['rate']:.1f}%",
+                "text": f"{len(self_solos_by_musician[name])} of {row['solos']} recorded solos by {name} take part in a strong match "
+                        "with another solo by the same musician.",
+                "items": examples}
+
+    top_melody_pairs = sorted(
+        melody_pairs.items(), key=lambda item: (-item[1][8], -item[1][6],
+                                                solos[str(item[0][0])]["title"], solos[str(item[0][1])]["title"]),
+    )[:10]
+    melody_pair_items = []
+    for (left_id, right_id), r in top_melody_pairs:
+        left, right = solos[str(left_id)], solos[str(right_id)]
+        label = f"{left['title']} ↔ {right['title']}"
+        melody_pair_items.append(ev_item(oriented(r, left_id), left.get("composer") or "Jazz standard", label,
+                                         f"{r[8] * 100:.1f}% · {r[6]} aligned notes"))
+
+    def occurrence_ranking(rows: list[dict], title: str) -> dict:
+        explain = ("Rate = share of a musician's recorded solo occurrences involved in at least one qualifying match. "
+                   "Each solo counts once in the numerator and denominator; repeated passage hits within one solo pair are deduplicated. "
+                   f"Matches require {STRONG_N}+ aligned notes at {STRONG_SIM:.0%}+ similarity. "
+                   f"Only musicians with {MIN_SOLOS}+ solos are ranked.")
+        return {"title": title, "explain": explain,
+                "rows": [{"name": row["name"], "value": row["rate"], "label": f"{row['rate']:.1f}%",
+                          "sub": f"{row['matched_solos']}/{row['solos']} solos · "
+                                 + (f"{row['melodies']} standards" if "melodies" in row else f"{row['pairs']} self-pairs")}
+                         for row in rows[:10]]}
 
     def partners(name, source: bool, limit: int) -> list:
         rows = sorted(((pl if source else pe, d) for (pe, pl), d in duo.items() if (pe if source else pl) == name),
@@ -172,11 +293,43 @@ def build(index: dict) -> dict:
          "text": f"The median gap between a source solo and its echo; {round(100 * sum(g > 20 for g in lags) / len(lags))}% of these pairs span more than 20 years. These are the longest leaps with a long, close match.",
          "subjects": [{"name": "Longest leaps", "items": leaps(14)}]},
     ]
+    if top_melody_pairs:
+        (left_id, right_id), best = top_melody_pairs[0]
+        left, right = solos[str(left_id)], solos[str(right_id)]
+        slides.append({"id": "melody-pairs", "kicker": "Standards compared with standards",
+                       "big": f"{best[8] * 100:.1f}%",
+                       "text": f"{left['title']} and {right['title']} have the closest matched phrase: "
+                               f"{best[8] * 100:.1f}% similarity across {best[6]} notes. Explore the ten closest unique melody pairs "
+                               "within the catalog's 8-note, 80%-similarity floor.",
+                       "subjects": [{"name": "Closest melody pairs", "items": melody_pair_items}]})
+    if standard_rank:
+        top = standard_rank[:2]
+        slides.append({"id": "standard-quotes", "kicker": "Who quotes the standards?",
+                       "big": f"{top[0]['rate']:.1f}%",
+                       "text": f"{top[0]['name']} has a standards match in {top[0]['matched_solos']} of {top[0]['solos']} solo appearances, "
+                               f"across {top[0]['melodies']} distinct melodies. The ranking compares the share of solo appearances, "
+                               "so musicians with more recordings do not rise just because they have a larger catalogue.",
+                       "subjects": [standard_subject(row) for row in top],
+                       "ranking": occurrence_ranking(standard_rank, "Solo appearances matching a standard melody")})
+    if self_rank:
+        top = self_rank[:2]
+        slides.append({"id": "self-quotes", "kicker": "When a musician echoes themself",
+                       "big": f"{top[0]['rate']:.1f}%",
+                       "text": f"{len(self_solos_by_musician[top[0]['name']])} of {top[0]['solos']} solo appearances by {top[0]['name']} "
+                               "take part in a strong match with another solo by the same musician in a different composition. "
+                               "Each solo appearance is counted once, even if several passages match; similarity alone does not prove borrowing.",
+                       "subjects": [self_subject(row) for row in top],
+                       "ranking": occurrence_ranking(self_rank, "Self-echoing solo appearances")})
     meta = {str(i): {"p": solos[str(i)]["performer"], "t": solos[str(i)]["title"], "y": solos[str(i)]["year"],
-                     "v": solos[str(i)].get("video_id"), "c": solos[str(i)].get("cover")} for i in used}
+                     "v": solos[str(i)].get("video_id"), "c": solos[str(i)].get("cover"),
+                     "source": solos[str(i)]["source"], "composer": solos[str(i)].get("composer", "")} for i in used}
     return {"scope": {"solo_pairs": len(pairs), "musicians": len(n_solos), "min_solos": MIN_SOLOS,
                       "strong_n": STRONG_N, "strong_sim": STRONG_SIM,
-                      "median_lag": statistics.median(lags), "gap_over_20": sum(g > 20 for g in lags) / len(lags)},
+                      "median_lag": statistics.median(lags), "gap_over_20": sum(g > 20 for g in lags) / len(lags),
+                      "performance_solos": sum(n_solos.values()),
+                      "standard_melodies": sum(s["source"] == "Wikifonia" for s in solos.values()),
+                      "melody_pairs": len(melody_pairs), "melody_solo_matches": len(melody_quotes),
+                      "self_quote_pairs": len(self_quotes)},
             "slides": slides, "solos": meta}
 
 
